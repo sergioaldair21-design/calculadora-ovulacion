@@ -4,481 +4,399 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora de Ovulación y Fertilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --primary: #e83e8c;
-      --primary-light: #fce4ec;
-      --primary-dark: #c2185b;
-      --secondary: #8e24aa;
-      --accent-fertile: #10b981;
-      --accent-fertile-bg: #d1fae5;
-      --accent-ovulation: #f59e0b;
-      --accent-ovulation-bg: #fef3c7;
-      --accent-period: #ef4444;
-      --accent-period-bg: #fee2e2;
-      --accent-luteal: #8b5cf6;
-      --accent-luteal-bg: #ede9fe;
-      --btn-bg: linear-gradient(135deg, #e83e8c 0%, #8e24aa 100%);
-      --btn-shadow: 0 4px 14px rgba(232, 62, 140, 0.35);
-      --btn-shadow-hover: 0 6px 20px rgba(232, 62, 140, 0.45);
-      --body-bg: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #eff6ff 100%);
-      --card-bg: #ffffff;
-      --surface-subtle: #f8fafc;
-      --input-bg: #fafafa;
-      --input-focus-bg: #ffffff;
-      --focus-ring: rgba(232, 62, 140, 0.15);
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --heading-color: #881337;
-      --card-title-color: #9d174d;
-      --highlight-bg: linear-gradient(135deg, #fff1f2 0%, #fdf4ff 100%);
-      --highlight-border: #fbcfe8;
-      --highlight-date-color: #881337;
-      --highlight-subtext-color: #9f1239;
-      --phase-follicular-bg: #cbd5e1;
-      --phase-follicular-text: #475569;
-      --table-header-bg: #f1f5f9;
-      --table-header-text: #475569;
-      --table-ovulation-text: #d97706;
-      --table-fertile-text: #059669;
-      --disclaimer-bg: #fffbeb;
-      --disclaimer-border: #fde68a;
-      --disclaimer-text: #92400e;
-      --disclaimer-icon: #d97706;
-      --muted-icon: #cbd5e1;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-      --error-bg: #fef2f2;
-      --error-border: #fecaca;
-      --error-text: #b91c1c;
-      --success-bg: #ecfdf5;
-      --success-border: #a7f3d0;
-      --success-text: #047857;
-      --radius: 16px;
+      --font-sans: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Warm paper & ink ramp */
+      --bg: #f7f4ee;
+      --card-bg: #fdfbf7;
+      --surface-subtle: #f1ece2;
+      --surface-hover: #eae3d6;
+      --input-bg: #f7f4ee;
+      --input-focus-bg: #fdfbf7;
+
+      /* Three text roles */
+      --text-main: #1f1b16;
+      --text-secondary: #5e554a;
+      --text-muted: #786f64;
+
+      /* Hairline borders */
+      --border: rgba(31, 27, 22, 0.10);
+      --border-strong: rgba(31, 27, 22, 0.20);
+
+      /* Single muted carmine accent */
+      --accent: #a63d4f;
+      --accent-soft: rgba(166, 61, 79, 0.10);
+      --accent-text: #8c2f3f;
+
+      /* Primary button: ink fill */
+      --btn-primary-bg: #1f1b16;
+      --btn-primary-hover: #352e26;
+      --btn-primary-text: #fdfbf7;
+
+      /* Cycle phase semantics */
+      --phase-period: #b84a4a;
+      --phase-follicular: #dfd8cc;
+      --phase-follicular-text: #5e554a;
+      --phase-fertile: #4a7c66;
+      --phase-ovulation: #a63d4f;
+      --phase-luteal: #9c9284;
+
+      /* Table & status semantics */
+      --table-header-bg: #f1ece2;
+      --table-ovulation-text: #a63d4f;
+      --table-fertile-text: #3d6b56;
+      --error-bg: rgba(184, 74, 74, 0.08);
+      --error-border: rgba(184, 74, 74, 0.28);
+      --error-text: #922b2b;
+      --success-bg: rgba(74, 124, 102, 0.10);
+      --success-border: rgba(74, 124, 102, 0.30);
+      --success-text: #2f5c48;
+      --disclaimer-bg: #f1ece2;
+      --disclaimer-text: #5e554a;
+
+      --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+      --shadow-modal: 0 16px 40px rgba(31, 27, 22, 0.14);
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --radius-small: 6px;
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --primary: #f472b6;
-      --primary-light: rgba(244, 114, 182, 0.16);
-      --primary-dark: #f9a8d4;
-      --secondary: #c084fc;
-      --btn-bg: linear-gradient(135deg, #db2777 0%, #7e22ce 100%);
-      --btn-shadow: 0 4px 14px rgba(219, 39, 119, 0.35);
-      --btn-shadow-hover: 0 6px 20px rgba(219, 39, 119, 0.5);
-      --body-bg: linear-gradient(135deg, #090d16 0%, #111827 55%, #171226 100%);
-      --card-bg: #141c2c;
-      --surface-subtle: #1c263b;
-      --input-bg: #0f172a;
-      --input-focus-bg: #162033;
-      --focus-ring: rgba(244, 114, 182, 0.24);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #2a364f;
-      --heading-color: #fce7f3;
-      --card-title-color: #f9a8d4;
-      --highlight-bg: linear-gradient(135deg, rgba(232, 62, 140, 0.16) 0%, rgba(142, 36, 170, 0.18) 100%);
-      --highlight-border: rgba(244, 114, 182, 0.35);
-      --highlight-date-color: #fdf2f8;
-      --highlight-subtext-color: #f9a8d4;
-      --phase-follicular-bg: #475569;
-      --phase-follicular-text: #e2e8f0;
-      --table-header-bg: #1e293b;
-      --table-header-text: #cbd5e1;
-      --table-ovulation-text: #fbbf24;
-      --table-fertile-text: #34d399;
-      --disclaimer-bg: rgba(245, 158, 11, 0.12);
-      --disclaimer-border: rgba(245, 158, 11, 0.32);
-      --disclaimer-text: #fde68a;
-      --disclaimer-icon: #fbbf24;
-      --muted-icon: #475569;
-      --shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.45), 0 8px 12px -6px rgba(0, 0, 0, 0.35);
-      --error-bg: rgba(239, 68, 68, 0.14);
-      --error-border: rgba(248, 113, 113, 0.35);
-      --error-text: #fca5a5;
-      --success-bg: rgba(16, 185, 129, 0.14);
-      --success-border: rgba(52, 211, 153, 0.35);
-      --success-text: #6ee7b7;
+      --bg: #161513;
+      --card-bg: #1c1a18;
+      --surface-subtle: #25221f;
+      --surface-hover: #2e2a26;
+      --input-bg: #161513;
+      --input-focus-bg: #1f1d1a;
+
+      --text-main: #efe9de;
+      --text-secondary: #b4aca0;
+      --text-muted: #8f887d;
+
+      --border: rgba(239, 233, 222, 0.09);
+      --border-strong: rgba(239, 233, 222, 0.20);
+
+      --accent: #d97585;
+      --accent-soft: rgba(217, 117, 133, 0.14);
+      --accent-text: #e69aa6;
+
+      --btn-primary-bg: #efe9de;
+      --btn-primary-hover: #dcd4c6;
+      --btn-primary-text: #161513;
+
+      --phase-period: #cf6b6b;
+      --phase-follicular: #34302b;
+      --phase-follicular-text: #b4aca0;
+      --phase-fertile: #5b997e;
+      --phase-ovulation: #d97585;
+      --phase-luteal: #5f584e;
+
+      --table-header-bg: #25221f;
+      --table-ovulation-text: #e69aa6;
+      --table-fertile-text: #74b397;
+      --error-bg: rgba(207, 107, 107, 0.12);
+      --error-border: rgba(207, 107, 107, 0.30);
+      --error-text: #eb9c9c;
+      --success-bg: rgba(91, 153, 126, 0.14);
+      --success-border: rgba(91, 153, 126, 0.32);
+      --success-text: #8bc4aa;
+      --disclaimer-bg: #1c1a18;
+      --disclaimer-text: #b4aca0;
+
+      --shadow-sm: none;
+      --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="gray"] {
       color-scheme: dark;
-      --primary: #ec6fa8;
-      --primary-light: rgba(236, 111, 168, 0.18);
-      --primary-dark: #f5b4d1;
-      --secondary: #b794f4;
-      --btn-bg: linear-gradient(135deg, #c2185b 0%, #7b1fa2 100%);
-      --btn-shadow: 0 4px 14px rgba(194, 24, 91, 0.32);
-      --btn-shadow-hover: 0 6px 20px rgba(194, 24, 91, 0.45);
-      --body-bg: linear-gradient(135deg, #2b2d31 0%, #323439 50%, #3a3d42 100%);
-      --card-bg: #3e4147;
-      --surface-subtle: #484b52;
-      --input-bg: #33363b;
-      --input-focus-bg: #383b41;
-      --focus-ring: rgba(236, 111, 168, 0.25);
-      --text-main: #ededef;
-      --text-muted: #b8bcc4;
-      --border: #565a63;
-      --heading-color: #f4f4f6;
-      --card-title-color: #f3c4da;
-      --highlight-bg: linear-gradient(135deg, rgba(236, 111, 168, 0.16) 0%, rgba(183, 148, 244, 0.16) 100%);
-      --highlight-border: rgba(243, 196, 218, 0.32);
-      --highlight-date-color: #ffffff;
-      --highlight-subtext-color: #f3c4da;
-      --phase-follicular-bg: #6b707a;
-      --phase-follicular-text: #f3f4f6;
-      --table-header-bg: #4a4e56;
-      --table-header-text: #e2e4e9;
-      --table-ovulation-text: #fcd34d;
-      --table-fertile-text: #6ee7b7;
-      --disclaimer-bg: rgba(251, 191, 36, 0.12);
-      --disclaimer-border: rgba(251, 191, 36, 0.3);
-      --disclaimer-text: #f6e09e;
-      --disclaimer-icon: #fbbf24;
-      --muted-icon: #717680;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.28), 0 8px 10px -6px rgba(0, 0, 0, 0.22);
-      --error-bg: rgba(239, 68, 68, 0.16);
-      --error-border: rgba(248, 113, 113, 0.35);
-      --error-text: #fecaca;
-      --success-bg: rgba(16, 185, 129, 0.16);
-      --success-border: rgba(52, 211, 153, 0.35);
-      --success-text: #a7f3d0;
+      --bg: #2b2c2f;
+      --card-bg: #34363a;
+      --surface-subtle: #3d4045;
+      --surface-hover: #474a50;
+      --input-bg: #2b2c2f;
+      --input-focus-bg: #323438;
+
+      --text-main: #ececee;
+      --text-secondary: #bcbdc2;
+      --text-muted: #989aa1;
+
+      --border: rgba(236, 236, 238, 0.10);
+      --border-strong: rgba(236, 236, 238, 0.22);
+
+      --accent: #dc7f8e;
+      --accent-soft: rgba(220, 127, 142, 0.16);
+      --accent-text: #eab0ba;
+
+      --btn-primary-bg: #ececee;
+      --btn-primary-hover: #d8d9dd;
+      --btn-primary-text: #242528;
+
+      --phase-period: #d27373;
+      --phase-follicular: #52555c;
+      --phase-follicular-text: #d6d7dc;
+      --phase-fertile: #65a388;
+      --phase-ovulation: #dc7f8e;
+      --phase-luteal: #70737c;
+
+      --table-header-bg: #3d4045;
+      --table-ovulation-text: #eab0ba;
+      --table-fertile-text: #86c0a6;
+      --error-bg: rgba(210, 115, 115, 0.14);
+      --error-border: rgba(210, 115, 115, 0.34);
+      --error-text: #f0aaaa;
+      --success-bg: rgba(101, 163, 136, 0.14);
+      --success-border: rgba(101, 163, 136, 0.34);
+      --success-text: #95cbb2;
+      --disclaimer-bg: #34363a;
+      --disclaimer-text: #bcbdc2;
+
+      --shadow-sm: none;
+      --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.38);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background: var(--body-bg);
+      background-color: var(--bg);
       color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 400;
       min-height: 100vh;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: background 0.25s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1120px;
       width: 100%;
+      margin: 0 auto;
+      padding: 0 20px 48px;
     }
 
-    /* Barra superior */
+    @media (min-width: 820px) {
+      .container {
+        padding: 0 24px 64px;
+      }
+    }
+
+    /* Barra superior quieta */
     .top-bar {
+      height: 56px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
     }
 
-    .session-bar {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      box-shadow: var(--shadow);
-      font-size: 0.85rem;
-    }
-
-    .session-user-label {
+      gap: 8px;
       color: var(--text-main);
+      font-size: 16px;
       font-weight: 600;
-      display: inline-flex;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .session-action-btn {
-      background: var(--surface-subtle);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .session-action-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .session-action-btn.primary {
-      background: var(--btn-bg);
-      color: white;
-      border-color: transparent;
-    }
-
-    .session-action-btn.primary:hover {
-      opacity: 0.92;
-      background: var(--btn-bg);
-      border-color: transparent;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .auth-cta-bar {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 10px;
-      box-shadow: var(--shadow);
     }
 
-    .theme-btn {
-      margin-left: auto;
+    .session-bar {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .theme-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--primary);
-    }
-
-    /* Encabezado */
-    .header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .header .badge {
+    .session-user-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding-right: 4px;
+    }
+
+    .nav-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-secondary);
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text-main);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.98);
+    }
+
+    .nav-btn.outlined {
+      border-color: var(--border);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+    }
+
+    .nav-btn.outlined:hover {
+      background-color: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .nav-btn.primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+
+    .nav-btn.primary:hover {
+      background-color: var(--btn-primary-hover);
+      color: var(--btn-primary-text);
+    }
+
+    /* Encabezado editorial */
+    .header {
+      margin-bottom: 24px;
     }
 
     .header h1 {
-      font-size: 2.2rem;
-      color: var(--heading-color);
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 500;
       letter-spacing: -0.02em;
+      color: var(--text-main);
     }
 
     .header p {
-      color: var(--text-muted);
-      margin-top: 6px;
-      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-size: 15px;
+      max-width: 620px;
     }
 
-    /* Grid Principal */
+    /* Grid principal */
     .grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
+      align-items: start;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .grid {
-        grid-template-columns: 370px 1fr;
+        grid-template-columns: 380px 1fr;
       }
     }
 
     /* Tarjetas */
     .card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
+      background-color: var(--card-bg);
+      border-radius: var(--radius-card);
       padding: 24px;
-      box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      transition: background 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
     }
 
     .card-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--card-title-color);
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Modal de autenticación opcional */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 440px;
-      margin: 0;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--card-title-color);
-    }
-
-    .modal-close-btn {
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      width: 32px;
-      height: 32px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      line-height: 1;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .modal-close-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .guest-callout {
-      background: var(--surface-subtle);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .guest-callout p {
-      margin-bottom: 10px;
-    }
-
-    .guest-callout-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-subtle);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .auth-tab {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 0.9rem;
+      font-size: 16px;
+      line-height: 1.3;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .auth-tab.active {
-      background: var(--card-bg);
-      color: var(--primary-dark);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    .status-message {
-      display: none;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      color: var(--text-main);
       margin-bottom: 16px;
-      border: 1px solid transparent;
-      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .status-message.error {
-      display: block;
-      background: var(--error-bg);
-      border-color: var(--error-border);
-      color: var(--error-text);
-    }
-
-    .status-message.success {
-      display: block;
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
-    }
-
-    .auth-footnote {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.78rem;
+    .card-title .icon {
       color: var(--text-muted);
-      line-height: 1.4;
     }
 
     /* Formularios */
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .helper-text {
-      font-size: 0.78rem;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -492,19 +410,21 @@
     textarea,
     select {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--input-bg);
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      background-color: var(--input-bg);
       color: var(--text-main);
-      font-size: 0.94rem;
-      transition: all 0.2s ease;
-      outline: none;
+      font-size: 14px;
+      line-height: 1.4;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
     }
 
     textarea {
       resize: vertical;
-      min-height: 68px;
+      min-height: 72px;
+      padding: 12px;
     }
 
     input[type="date"]:focus,
@@ -515,9 +435,8 @@
     input[type="search"]:focus,
     textarea:focus,
     select:focus {
-      border-color: var(--primary);
-      background: var(--input-focus-bg);
-      box-shadow: 0 0 0 3px var(--focus-ring);
+      border-color: var(--border-strong);
+      background-color: var(--input-focus-bg);
     }
 
     .slider-container {
@@ -528,110 +447,151 @@
 
     .slider-container input[type="range"] {
       flex: 1;
-      accent-color: var(--primary);
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .slider-value {
-      font-weight: 700;
-      color: var(--primary-dark);
-      min-width: 44px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--text-main);
+      min-width: 48px;
       text-align: right;
-      font-size: 1.05rem;
+      font-size: 14px;
     }
 
     /* Botones */
     .btn {
       width: 100%;
-      background: var(--btn-bg);
-      color: white;
-      border: none;
-      padding: 13px 16px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      border-radius: 12px;
+      min-height: 40px;
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius-control);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      box-shadow: var(--btn-shadow);
+      transition: background-color 140ms var(--ease-out), opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: var(--btn-shadow-hover);
+      background-color: var(--btn-primary-hover);
     }
 
     .btn:active:not(:disabled) {
-      transform: translateY(0);
+      transform: scale(0.98);
     }
 
     .btn:disabled {
-      opacity: 0.65;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     .btn-secondary {
       width: 100%;
-      background: var(--surface-subtle);
+      min-height: 40px;
+      background-color: var(--surface-subtle);
       color: var(--text-main);
-      border: 1.5px solid var(--border);
-      padding: 11px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius-control);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      border-color: var(--primary);
-      color: var(--primary-dark);
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
     }
 
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    /* Detalles colapsables */
+    details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 12px;
+      background-color: var(--surface-subtle);
+    }
+
+    summary {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] summary {
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    /* Guardar persona */
     .save-person-box {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--border);
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
     .save-person-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--card-title-color);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .save-person-title .icon {
+      color: var(--text-muted);
     }
 
     .btn-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn-row > button {
       flex: 1;
-      min-width: 130px;
+      min-width: 128px;
     }
 
-    /* Detalles colapsables */
-    details {
-      margin-top: 10px;
+    .guest-callout {
+      background-color: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      background: var(--surface-subtle);
+      border-radius: var(--radius-control);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
-    summary {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--secondary);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    details[open] summary {
+    .guest-callout p {
       margin-bottom: 12px;
+    }
+
+    .guest-callout-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Resultados */
@@ -639,156 +599,184 @@
       text-align: center;
       padding: 48px 16px;
       color: var(--text-muted);
+      font-size: 14px;
     }
 
     .results-empty svg {
-      width: 64px;
-      height: 64px;
-      margin-bottom: 16px;
-      stroke: var(--muted-icon);
+      width: 40px;
+      height: 40px;
+      margin-bottom: 12px;
+      stroke: var(--text-muted);
     }
 
     .highlight-card {
-      background: var(--highlight-bg);
-      border: 1.5px solid var(--highlight-border);
-      border-radius: 14px;
-      padding: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
       margin-bottom: 20px;
-      text-align: center;
+    }
+
+    .highlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
     .highlight-card .label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .cycle-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: var(--radius-small);
+    }
+
+    .cycle-marker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
     }
 
     .highlight-card .date {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--highlight-date-color);
-      margin: 6px 0;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 4px;
     }
 
     .highlight-card .subtext {
-      font-size: 0.88rem;
-      color: var(--highlight-subtext-color);
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
-    /* Grid de tarjetas métricas */
+    /* Métricas limpias */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
       margin-bottom: 24px;
     }
 
     .metric-item {
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
+      padding: 16px;
+      border-radius: var(--radius-control);
+      background-color: var(--surface-subtle);
       border: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
     }
-
-    .metric-item::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-    }
-
-    .metric-item.fertile::before { background: var(--accent-fertile); }
-    .metric-item.period::before { background: var(--accent-period); }
-    .metric-item.test::before { background: var(--secondary); }
 
     .metric-item .title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
+      font-size: 12px;
+      line-height: 1.3;
       color: var(--text-muted);
-      font-weight: 700;
+      font-weight: 500;
     }
 
     .metric-item .value {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
       color: var(--text-main);
       margin-top: 4px;
     }
 
     .metric-item .note {
-      font-size: 0.75rem;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    /* Barra visual del ciclo */
+    /* Escala visual del ciclo */
     .timeline-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
       color: var(--text-main);
     }
 
     .timeline-bar {
       display: flex;
-      height: 28px;
-      border-radius: 8px;
+      height: 24px;
+      border-radius: var(--radius-small);
       overflow: hidden;
-      margin-bottom: 12px;
       border: 1px solid var(--border);
+      margin-bottom: 8px;
     }
 
     .phase-segment {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: white;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      font-size: 11px;
+      font-weight: 500;
+      color: #fdfbf7;
       cursor: help;
-      transition: opacity 0.2s;
+      transition: opacity 140ms var(--ease-out);
     }
 
     .phase-segment:hover {
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
-    .phase-menstruation { background-color: var(--accent-period); }
+    .phase-menstruation { background-color: var(--phase-period); }
     .phase-follicular {
-      background-color: var(--phase-follicular-bg);
+      background-color: var(--phase-follicular);
       color: var(--phase-follicular-text);
-      text-shadow: none;
     }
-    .phase-fertile { background-color: var(--accent-fertile); }
-    .phase-ovulation { background-color: var(--accent-ovulation); }
-    .phase-luteal { background-color: var(--accent-luteal); }
+    .phase-fertile { background-color: var(--phase-fertile); }
+    .phase-ovulation { background-color: var(--phase-ovulation); }
+    .phase-luteal { background-color: var(--phase-luteal); }
 
-    /* Leyenda de fases */
+    .timeline-scale {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .timeline-scale-ov {
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
       margin-bottom: 24px;
     }
 
     .legend-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .legend-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
     }
 
@@ -801,20 +789,29 @@
     .cycles-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
-      margin-top: 10px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
     }
 
     .cycles-table th {
-      background: var(--table-header-bg);
-      color: var(--table-header-text);
-      font-weight: 600;
+      background-color: var(--table-header-bg);
+      color: var(--text-secondary);
+      font-weight: 500;
       text-align: left;
-      padding: 10px 12px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cycles-table th:first-child {
+      border-top-left-radius: var(--radius-small);
+    }
+
+    .cycles-table th:last-child {
+      border-top-right-radius: var(--radius-small);
     }
 
     .cycles-table td {
-      padding: 10px 12px;
+      padding: 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
@@ -823,19 +820,32 @@
       border-bottom: none;
     }
 
+    .cycle-month-label {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .cycle-day-tag {
+      display: inline-block;
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
     .cycle-ovulation-text {
       color: var(--table-ovulation-text);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .cycle-fertile-text {
       color: var(--table-fertile-text);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     /* Panel de personas registradas */
     .records-section {
-      margin-top: 24px;
+      margin-top: 32px;
     }
 
     .records-header {
@@ -851,24 +861,21 @@
       margin-bottom: 0;
     }
 
-    .count-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
+    .count-meta {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
     }
 
     .records-toolbar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .records-toolbar input[type="search"] {
@@ -878,80 +885,198 @@
 
     .records-toolbar .btn-secondary {
       width: auto;
-      padding: 10px 14px;
+    }
+
+    .record-person-name {
+      font-weight: 500;
+      color: var(--text-main);
     }
 
     .record-sub {
-      font-size: 0.76rem;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .record-actions {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .mini-btn {
-      background: var(--surface-subtle);
+      background-color: var(--surface-subtle);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      border-radius: var(--radius-small);
+      padding: 4px 12px;
+      min-height: 32px;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
     }
 
     .mini-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary-dark);
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
     }
 
     .mini-btn.danger:hover {
-      border-color: var(--accent-period);
+      border-color: var(--error-border);
       color: var(--error-text);
-      background: var(--error-bg);
+      background-color: var(--error-bg);
     }
 
     .records-empty {
       text-align: center;
-      padding: 28px 16px;
+      padding: 32px 16px;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      background: var(--surface-subtle);
-      border-radius: 12px;
-      border: 1px dashed var(--border);
+      font-size: 14px;
+      background-color: var(--surface-subtle);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
     }
 
-    /* Aviso médico / Disclaimer */
-    .disclaimer {
-      margin-top: 24px;
-      background: var(--disclaimer-bg);
-      border: 1px solid var(--disclaimer-border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      font-size: 0.8rem;
-      color: var(--disclaimer-text);
+    /* Mensajes */
+    .status-message {
+      display: none;
+      padding: 12px;
+      border-radius: var(--radius-control);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
       line-height: 1.4;
     }
 
-    .disclaimer svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      stroke: var(--disclaimer-icon);
+    .status-message.error {
+      display: block;
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .status-message.success {
+      display: block;
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    /* Modal de autenticación opcional */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(18, 16, 14, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      margin: 0;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .modal-close-btn {
+      background-color: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-small);
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--surface-hover);
+      color: var(--text-main);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background-color: var(--surface-subtle);
+      padding: 4px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      background-color: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-small);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .auth-tab.active {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-footnote {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Aviso médico */
+    .disclaimer {
+      margin-top: 32px;
+      background-color: var(--disclaimer-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--disclaimer-text);
+      line-height: 1.5;
+    }
+
+    .disclaimer .icon {
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .footer {
       text-align: center;
-      margin-top: 30px;
-      font-size: 0.82rem;
+      margin-top: 32px;
+      font-size: 12px;
       color: var(--text-muted);
     }
   </style>
@@ -959,28 +1084,47 @@
 <body>
 
   <div class="container">
-    <div class="top-bar">
-      <div class="auth-cta-bar" id="guestAuthButtons">
-        <button type="button" class="session-action-btn" id="openLoginBtn" onclick="openAuthModal('login')">Iniciar sesión</button>
-        <button type="button" class="session-action-btn primary" id="openRegisterBtn" onclick="openAuthModal('register')">Crear cuenta</button>
+    <nav class="top-bar" aria-label="Navegación principal">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5" opacity="0.35" />
+          <circle cx="10" cy="5.5" r="2.2" fill="var(--accent)" />
+        </svg>
+        <span>Ciclo</span>
       </div>
 
-      <div class="session-bar" id="userSessionBar" style="display: none;">
-        <span class="session-user-label" id="sessionUserLabel">👤 --</span>
-        <button type="button" class="session-action-btn" id="logoutBtn" onclick="handleLogout()">Cerrar sesión</button>
-      </div>
+      <div class="top-actions">
+        <div class="auth-cta-bar" id="guestAuthButtons">
+          <button type="button" class="nav-btn" id="openLoginBtn" onclick="openAuthModal('login')">Iniciar sesión</button>
+          <button type="button" class="nav-btn primary" id="openRegisterBtn" onclick="openAuthModal('register')">Crear cuenta</button>
+        </div>
 
-      <button type="button" class="theme-btn" id="themeToggleBtn" onclick="cycleTheme()" aria-label="Cambiar tema de color">
-        ☀️ Modo Claro
-      </button>
-    </div>
+        <div class="session-bar" id="userSessionBar" style="display: none;">
+          <span class="session-user-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span id="sessionUserLabel">Sesión activa</span>
+          </span>
+          <button type="button" class="nav-btn outlined" id="logoutBtn" onclick="handleLogout()">Cerrar sesión</button>
+        </div>
+
+        <button type="button" class="nav-btn outlined" id="themeToggleBtn" onclick="cycleTheme()" aria-label="Cambiar tema de color">
+          <span id="themeIcon" style="display: inline-flex;">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </span>
+          <span id="themeLabel">Modo claro</span>
+        </button>
+      </div>
+    </nav>
 
     <header class="header">
-      <span class="badge">
-        🌸 Salud Femenina & Fertilidad
-      </span>
-      <h1>Calculadora de Ovulación</h1>
-      <p>Calcula tus días fértiles y fecha estimada de ovulación al instante, o inicia sesión opcionalmente para guardar registros.</p>
+      <h1>Calculadora de ovulación</h1>
+      <p>Estima tu ventana fértil, día de ovulación y próximos tres ciclos al instante, con registro opcional en la nube</p>
     </header>
 
     <!-- MODAL OPCIONAL DE INICIO DE SESIÓN CON CORREO -->
@@ -988,7 +1132,11 @@
       <section class="card auth-card" id="authSection">
         <div class="modal-header">
           <h2 class="modal-title" id="authModalTitle">Cuenta opcional</h2>
-          <button type="button" class="modal-close-btn" id="closeAuthModalBtn" aria-label="Cerrar" onclick="closeAuthModal()">✕</button>
+          <button type="button" class="modal-close-btn" id="closeAuthModalBtn" aria-label="Cerrar" onclick="closeAuthModal()">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
         <div class="auth-tabs">
@@ -1023,7 +1171,7 @@
         </form>
 
         <p class="auth-footnote">
-          Puedes usar la calculadora sin registrarte. Inicia sesión solo si deseas guardar registros en PostgreSQL (Neon).
+          Puedes usar la calculadora sin registrarte. Inicia sesión solo si deseas guardar registros en PostgreSQL.
         </p>
       </section>
     </div>
@@ -1034,14 +1182,18 @@
         <!-- FORMULARIO DE ENTRADA -->
         <section class="card">
           <h2 class="card-title">
-            <span>📅</span> Datos del Ciclo
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>Datos del ciclo</span>
           </h2>
 
           <form id="ovulationForm" onsubmit="event.preventDefault(); calcularOvulacion();">
             <div class="form-group">
               <label for="lastPeriodDate">Primer día de la última regla</label>
               <input type="date" id="lastPeriodDate" required>
-              <div class="helper-text">Fecha en la que empezó el sangrado más reciente.</div>
+              <div class="helper-text">Fecha en la que comenzó el sangrado más reciente</div>
             </div>
 
             <div class="form-group">
@@ -1050,19 +1202,24 @@
                 <input type="range" id="cycleLength" min="21" max="45" value="28" oninput="updateCycleDisplay(this.value)">
                 <span class="slider-value" id="cycleValue">28 d</span>
               </div>
-              <div class="helper-text">El ciclo promedio suele durar entre 25 y 35 días (típico: 28 días).</div>
+              <div class="helper-text">Suele durar entre 25 y 35 días (promedio habitual: 28 días)</div>
             </div>
 
             <details>
-              <summary>⚙️ Datos menores y avanzados (opcional)</summary>
+              <summary>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+                <span>Opciones avanzadas (opcional)</span>
+              </summary>
 
-              <div class="form-group" style="margin-top: 14px;">
-                <label for="periodDuration">Duración de la menstruación (sangrado)</label>
+              <div class="form-group">
+                <label for="periodDuration">Duración de la menstruación</label>
                 <div class="slider-container">
                   <input type="range" id="periodDuration" min="2" max="10" value="5" oninput="updatePeriodDisplay(this.value)">
                   <span class="slider-value" id="periodValue">5 d</span>
                 </div>
-                <div class="helper-text">Número de días de sangrado (normalmente 3 a 7 días).</div>
+                <div class="helper-text">Días habituales de sangrado (entre 3 y 7 días)</div>
               </div>
 
               <div class="form-group">
@@ -1071,10 +1228,10 @@
                   <input type="range" id="lutealPhase" min="10" max="16" value="14" oninput="updateLutealDisplay(this.value)">
                   <span class="slider-value" id="lutealValue">14 d</span>
                 </div>
-                <div class="helper-text">Días entre la ovulación y la siguiente regla (estándar: 14 días).</div>
+                <div class="helper-text">Días entre la ovulación y la siguiente regla (estándar: 14 días)</div>
               </div>
 
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label for="cycleRegularity">Regularidad del ciclo</label>
                 <select id="cycleRegularity">
                   <option value="regular">Regular (varía menos de 2-3 días)</option>
@@ -1083,20 +1240,25 @@
               </div>
             </details>
 
-            <div style="margin-top: 18px;">
-              <button type="submit" class="btn">Calcular Días Fértiles</button>
+            <div style="margin-top: 20px;">
+              <button type="submit" class="btn">Calcular días fértiles</button>
             </div>
           </form>
 
           <!-- GUARDAR PERSONA EN BASE DE DATOS -->
           <div class="save-person-box">
             <div class="save-person-title">
-              <span>💾</span> Guardar persona en la base de datos
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              <span>Guardar persona</span>
             </div>
 
             <div class="guest-callout" id="savePersonGuestPrompt">
               <p>El registro es opcional: puedes calcular libremente sin cuenta. Inicia sesión solo si quieres guardar personas en la nube.</p>
-              <button type="button" class="session-action-btn primary" onclick="openAuthModal('login')">Iniciar sesión para guardar</button>
+              <button type="button" class="nav-btn primary" onclick="openAuthModal('login')">Iniciar sesión para guardar</button>
             </div>
 
             <div id="savePersonFields" style="display: none;">
@@ -1104,17 +1266,17 @@
 
               <div class="form-group">
                 <label for="personName">Nombre de la persona</label>
-                <input type="text" id="personName" placeholder="Ej. María López" maxlength="120">
+                <input type="text" id="personName" placeholder="María López" maxlength="120">
               </div>
 
               <div class="form-group">
-                <label for="personEmail">Correo de la persona (opcional)</label>
-                <input type="email" id="personEmail" placeholder="persona@correo.com">
+                <label for="personEmail">Correo electrónico (opcional)</label>
+                <input type="email" id="personEmail" placeholder="correo@ejemplo.com">
               </div>
 
               <div class="form-group">
                 <label for="personNotes">Notas (opcional)</label>
-                <textarea id="personNotes" placeholder="Observaciones del ciclo, recordatorios, etc." maxlength="1000"></textarea>
+                <textarea id="personNotes" placeholder="Notas del ciclo" maxlength="1000"></textarea>
               </div>
 
               <div class="btn-row">
@@ -1128,81 +1290,89 @@
         <!-- SECCIÓN DE RESULTADOS -->
         <section class="card" id="resultsContainer">
           <div class="results-empty" id="emptyState">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
-            <p>Ingresa la fecha de la última menstruación y haz clic en <strong>Calcular</strong> para ver el informe de fertilidad.</p>
+            <p>Ingresa la fecha de la última menstruación y presiona <strong>Calcular días fértiles</strong> para ver el informe</p>
           </div>
 
           <div id="resultsContent" style="display: none;">
             <div class="highlight-card">
-              <div class="label">✨ Día Estimado de Ovulación</div>
+              <div class="highlight-top">
+                <span class="label">Día estimado de ovulación</span>
+                <span class="cycle-marker" id="resCycleMarker">
+                  <span class="cycle-marker-dot" aria-hidden="true"></span>
+                  <span>Día 15 / 28</span>
+                </span>
+              </div>
               <div class="date" id="resOvulationDate">--</div>
               <div class="subtext" id="resOvulationCycleDay">Día del ciclo: --</div>
             </div>
 
             <div class="metrics-grid">
-              <div class="metric-item fertile">
-                <div class="title">Ventana Fértil</div>
+              <div class="metric-item">
+                <div class="title">Ventana fértil</div>
                 <div class="value" id="resFertileWindow">--</div>
                 <div class="note">Mayor probabilidad de concepción</div>
               </div>
 
-              <div class="metric-item fertile">
-                <div class="title">Días Pico / Máxima Fertilidad</div>
+              <div class="metric-item">
+                <div class="title">Días de máxima fertilidad</div>
                 <div class="value" id="resPeakFertile">--</div>
                 <div class="note">Día previo y día de ovulación</div>
               </div>
 
-              <div class="metric-item period">
-                <div class="title">Próxima Menstruación</div>
+              <div class="metric-item">
+                <div class="title">Próxima menstruación</div>
                 <div class="value" id="resNextPeriod">--</div>
                 <div class="note">Inicio del siguiente ciclo</div>
               </div>
 
-              <div class="metric-item test">
-                <div class="title">Test de Embarazo Fiable</div>
+              <div class="metric-item">
+                <div class="title">Test de embarazo fiable</div>
                 <div class="value" id="resTestDate">--</div>
                 <div class="note">A partir del primer retraso</div>
               </div>
             </div>
 
-            <div class="timeline-title">Distribución Visual del Ciclo</div>
+            <div class="timeline-title">Distribución del ciclo</div>
             <div class="timeline-bar" id="timelineBar"></div>
+            <div class="timeline-scale" id="timelineScale"></div>
 
             <div class="legend">
               <div class="legend-item">
-                <span class="legend-dot" style="background: var(--accent-period)"></span>
+                <span class="legend-dot" style="background-color: var(--phase-period)"></span>
                 <span>Regla</span>
               </div>
               <div class="legend-item">
-                <span class="legend-dot" style="background: var(--phase-follicular-bg)"></span>
+                <span class="legend-dot" style="background-color: var(--phase-follicular)"></span>
                 <span>Fase folicular</span>
               </div>
               <div class="legend-item">
-                <span class="legend-dot" style="background: var(--accent-fertile)"></span>
+                <span class="legend-dot" style="background-color: var(--phase-fertile)"></span>
                 <span>Ventana fértil</span>
               </div>
               <div class="legend-item">
-                <span class="legend-dot" style="background: var(--accent-ovulation)"></span>
+                <span class="legend-dot" style="background-color: var(--phase-ovulation)"></span>
                 <span>Ovulación</span>
               </div>
               <div class="legend-item">
-                <span class="legend-dot" style="background: var(--accent-luteal)"></span>
+                <span class="legend-dot" style="background-color: var(--phase-luteal)"></span>
                 <span>Fase lútea</span>
               </div>
             </div>
 
-            <div style="margin-top: 18px;">
-              <div class="timeline-title">🗓️ Proyección de los Próximos 3 Ciclos</div>
+            <div>
+              <div class="timeline-title">Proyección de los próximos 3 ciclos</div>
               <div class="table-wrap">
                 <table class="cycles-table">
                   <thead>
                     <tr>
                       <th>Ciclo</th>
                       <th>Ovulación</th>
-                      <th>Ventana Fértil</th>
-                      <th>Próxima Regla</th>
+                      <th>Ventana fértil</th>
+                      <th>Próxima regla</th>
                     </tr>
                   </thead>
                   <tbody id="futureCyclesBody"></tbody>
@@ -1217,27 +1387,33 @@
       <section class="card records-section" id="recordsSection">
         <div class="records-header">
           <h2 class="card-title">
-            <span>👥</span> Personas Registradas
-            <span class="count-pill" id="recordsCount">0</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Personas registradas</span>
+            <span class="count-meta" id="recordsCount">0</span>
           </h2>
         </div>
 
         <div class="guest-callout" id="recordsGuestBanner">
           <p>Inicia sesión o crea una cuenta opcional para ver y conservar tus personas registradas en PostgreSQL.</p>
           <div class="guest-callout-actions">
-            <button type="button" class="session-action-btn primary" onclick="openAuthModal('login')">Iniciar sesión</button>
-            <button type="button" class="session-action-btn" onclick="openAuthModal('register')">Crear cuenta</button>
+            <button type="button" class="nav-btn primary" onclick="openAuthModal('login')">Iniciar sesión</button>
+            <button type="button" class="nav-btn outlined" onclick="openAuthModal('register')">Crear cuenta</button>
           </div>
         </div>
 
         <div id="recordsAuthedBody" style="display: none;">
           <div class="records-toolbar">
-            <input type="search" id="recordsSearch" placeholder="Buscar por nombre, correo o notas..." oninput="renderRecordsTable()">
+            <input type="search" id="recordsSearch" placeholder="Buscar persona" oninput="renderRecordsTable()">
             <button type="button" class="btn-secondary" id="refreshRecordsBtn" onclick="loadSavedRecords()">Actualizar</button>
           </div>
 
           <div class="records-empty" id="recordsEmpty">
-            Aún no has guardado personas en tu cuenta. Completa los datos del ciclo a la izquierda, escribe un nombre y haz clic en <strong>Guardar persona</strong>.
+            Aún no has guardado personas en tu cuenta. Completa los datos del ciclo, escribe un nombre y selecciona Guardar persona.
           </div>
 
           <div class="table-wrap" id="recordsTableWrap" style="display: none;">
@@ -1259,28 +1435,34 @@
       </section>
     </div>
 
-    <!-- Advertencia Médica -->
+    <!-- Advertencia médica -->
     <div class="disclaimer">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4M12 16h.01" />
       </svg>
       <div>
-        <strong>Aviso Importante:</strong> Esta calculadora ofrece estimaciones estadísticas basadas en el método del ritmo (Ogino-Knaus) y fases fisiológicas medias. <strong>No debe utilizarse como método anticonceptivo infalible</strong> ni sustituye el criterio de un ginecólogo. Si los ciclos son muy irregulares, factores como estrés, viajes u hormonas pueden modificar las fechas.
+        <strong>Aviso médico:</strong> Esta calculadora ofrece estimaciones estadísticas basadas en el método del ritmo (Ogino-Knaus) y fases fisiológicas medias. No debe utilizarse como método anticonceptivo ni sustituye la valoración de un profesional de la salud. Factores como estrés, viajes o cambios hormonales pueden modificar las fechas en ciclos irregulares.
       </div>
     </div>
 
     <footer class="footer">
-      Calculadora de Ciclo Menstrual y Ovulación • Vercel Functions + Neon PostgreSQL
+      Calculadora de ciclo menstrual y ovulación · Vercel Functions y PostgreSQL
     </footer>
   </div>
 
   <script>
     const THEME_STORAGE_KEY = 'ovulacion_theme';
     const THEME_ORDER = ['light', 'dark', 'gray'];
+    const THEME_ICONS = {
+      light: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+      dark: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+      gray: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>'
+    };
     const THEME_META = {
-      light: { label: '☀️ Modo Claro', nextLabel: 'Cambiar a Modo Oscuro' },
-      dark: { label: '🌙 Modo Oscuro', nextLabel: 'Cambiar a Modo Gris' },
-      gray: { label: '🌫️ Modo Gris', nextLabel: 'Cambiar a Modo Claro' }
+      light: { label: 'Modo claro', nextLabel: 'Cambiar a modo oscuro' },
+      dark: { label: 'Modo oscuro', nextLabel: 'Cambiar a modo gris' },
+      gray: { label: 'Modo gris', nextLabel: 'Cambiar a modo claro' }
     };
 
     const memoryStorage = {};
@@ -1313,10 +1495,18 @@
         document.documentElement.setAttribute('data-theme', normalized);
       }
 
+      const meta = THEME_META[normalized];
+      const iconEl = document.getElementById('themeIcon');
+      const labelEl = document.getElementById('themeLabel');
       const btn = document.getElementById('themeToggleBtn');
+
+      if (iconEl) {
+        iconEl.innerHTML = THEME_ICONS[normalized];
+      }
+      if (labelEl) {
+        labelEl.textContent = meta.label;
+      }
       if (btn) {
-        const meta = THEME_META[normalized];
-        btn.textContent = meta.label;
         btn.title = meta.nextLabel;
         btn.setAttribute('aria-label', meta.nextLabel);
       }
@@ -1391,7 +1581,7 @@
       }
 
       if (!response.ok) {
-        const message = payload?.error || 'Ocurrió un error al comunicarse con el servidor.';
+        const message = payload?.error || 'Ocurrió un error al comunicarse con el servidor';
         const err = new Error(message);
         err.status = response.status;
         throw err;
@@ -1410,17 +1600,17 @@
       const confirmPassword = document.getElementById('authPasswordConfirm').value;
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setMessage('authMessage', 'error', 'Ingresa un correo electrónico válido.');
+        setMessage('authMessage', 'error', 'Ingresa un correo electrónico válido');
         return;
       }
 
       if (password.length < 6) {
-        setMessage('authMessage', 'error', 'La contraseña debe tener al menos 6 caracteres.');
+        setMessage('authMessage', 'error', 'La contraseña debe tener al menos 6 caracteres');
         return;
       }
 
       if (currentAuthMode === 'register' && password !== confirmPassword) {
-        setMessage('authMessage', 'error', 'Las contraseñas no coinciden.');
+        setMessage('authMessage', 'error', 'Las contraseñas no coinciden');
         return;
       }
 
@@ -1499,7 +1689,7 @@
       closeAuthModal();
 
       const label = user?.name ? `${user.name} (${user.email})` : user?.email || 'Sesión activa';
-      document.getElementById('sessionUserLabel').textContent = `👤 ${label}`;
+      document.getElementById('sessionUserLabel').textContent = label;
       document.getElementById('guestAuthButtons').style.display = 'none';
       document.getElementById('userSessionBar').style.display = 'inline-flex';
       document.getElementById('savePersonGuestPrompt').style.display = 'none';
@@ -1568,9 +1758,9 @@
       if (filtered.length === 0) {
         emptyEl.style.display = 'block';
         wrapEl.style.display = 'none';
-        emptyEl.innerHTML = savedRecords.length === 0
-          ? 'Aún no has guardado personas en tu cuenta. Completa los datos del ciclo a la izquierda, escribe un nombre y haz clic en <strong>Guardar persona</strong>.'
-          : 'No se encontraron personas que coincidan con tu búsqueda.';
+        emptyEl.textContent = savedRecords.length === 0
+          ? 'Aún no has guardado personas en tu cuenta. Completa los datos del ciclo, escribe un nombre y selecciona Guardar persona.'
+          : 'No se encontraron personas que coincidan con la búsqueda.';
         tbody.innerHTML = '';
         return;
       }
@@ -1596,7 +1786,7 @@
 
         tr.innerHTML = `
           <td>
-            <strong>${escapeHtml(rec.person_name)}</strong>
+            <div class="record-person-name">${escapeHtml(rec.person_name)}</div>
             ${emailLine}
             ${notesLine}
           </td>
@@ -1605,11 +1795,11 @@
             <div class="record-sub">Ciclo ${Number(rec.cycle_length)} d · Regla ${Number(rec.period_duration)} d (${escapeHtml(rec.cycle_regularity)})</div>
           </td>
           <td><span class="cycle-ovulation-text">${ovFormatted}</span></td>
-          <td><span class="cycle-fertile-text">${fStartFormatted} - ${fEndFormatted}</span></td>
+          <td><span class="cycle-fertile-text">${fStartFormatted} – ${fEndFormatted}</span></td>
           <td>${nextPeriodFormatted}</td>
           <td>
             <div class="record-actions">
-              <button type="button" class="mini-btn" onclick="loadRecordIntoForm(${Number(rec.id)})">Cargar / Editar</button>
+              <button type="button" class="mini-btn" onclick="loadRecordIntoForm(${Number(rec.id)})">Cargar</button>
               <button type="button" class="mini-btn danger" onclick="deletePersonRecord(${Number(rec.id)})">Eliminar</button>
             </div>
           </td>
@@ -1639,7 +1829,7 @@
 
       document.getElementById('saveRecordBtn').textContent = 'Actualizar registro';
       document.getElementById('cancelEditBtn').style.display = 'inline-block';
-      setMessage('recordFormMessage', 'success', `Editando registro de ${rec.person_name}.`);
+      setMessage('recordFormMessage', 'success', `Editando registro de ${rec.person_name}`);
 
       calcularOvulacion();
       if (typeof window.scrollTo === 'function') {
@@ -1679,7 +1869,7 @@
       const cycle_regularity = document.getElementById('cycleRegularity').value;
 
       if (!person_name) {
-        setMessage('recordFormMessage', 'error', 'Escribe el nombre de la persona para guardarla.');
+        setMessage('recordFormMessage', 'error', 'Escribe el nombre de la persona para guardarla');
         return;
       }
 
@@ -1709,7 +1899,7 @@
         setMessage(
           'recordFormMessage',
           'success',
-          isEdit ? 'Registro actualizado en PostgreSQL.' : 'Persona guardada en PostgreSQL.'
+          isEdit ? 'Registro actualizado en PostgreSQL' : 'Persona guardada en PostgreSQL'
         );
         await loadSavedRecords();
       } catch (err) {
@@ -1733,7 +1923,7 @@
         if (editingRecordId === Number(recordId)) {
           cancelEditRecord(true);
         }
-        setMessage('recordFormMessage', 'success', 'Registro eliminado.');
+        setMessage('recordFormMessage', 'success', 'Registro eliminado');
         await loadSavedRecords();
       } catch (err) {
         setMessage('recordFormMessage', 'error', err.message);
@@ -1799,13 +1989,17 @@
       const ovText = formatDateFull(ovulationDate);
       document.getElementById('resOvulationDate').textContent = ovText.charAt(0).toUpperCase() + ovText.slice(1);
       document.getElementById('resOvulationCycleDay').textContent =
-        `Día ${ovulationDayInCycle + 1} de tu ciclo de ${cycleLength} días` +
-        (isIrregular ? ' (Aproximado por irregularidad)' : '');
+        `Ciclo de ${cycleLength} días` + (isIrregular ? ' · aproximado por irregularidad' : '');
 
-      document.getElementById('resFertileWindow').textContent = `${formatDate(fertileStart)} - ${formatDate(fertileEnd)}`;
+      const markerEl = document.getElementById('resCycleMarker');
+      if (markerEl) {
+        markerEl.innerHTML = `<span class="cycle-marker-dot" aria-hidden="true"></span><span>Día ${ovulationDayInCycle + 1} / ${cycleLength}</span>`;
+      }
+
+      document.getElementById('resFertileWindow').textContent = `${formatDate(fertileStart)} – ${formatDate(fertileEnd)}`;
       document.getElementById('resPeakFertile').textContent = `${formatDate(peakStart)} y ${formatDate(peakEnd)}`;
       document.getElementById('resNextPeriod').textContent = formatDate(nextPeriodDate, { day: 'numeric', month: 'short', year: 'numeric' });
-      document.getElementById('resTestDate').textContent = `A partir de ${formatDate(testDate)}`;
+      document.getElementById('resTestDate').textContent = `Desde ${formatDate(testDate)}`;
 
       renderTimeline(cycleLength, periodDuration, ovulationDayInCycle);
       renderFutureCycles(lmp, cycleLength, lutealPhase);
@@ -1824,9 +2018,9 @@
       const phases = [
         { name: 'Regla', days: periodDuration, class: 'phase-menstruation', title: `Menstruación: días 1 a ${periodDuration}` },
         { name: 'Folicular', days: follicularLength, class: 'phase-follicular', title: 'Fase folicular' },
-        { name: 'Fértil', days: preOvulationFertileLength, class: 'phase-fertile', title: 'Ventana Fértil' },
-        { name: 'Ovulación', days: ovulationLength, class: 'phase-ovulation', title: `Día de Ovulación: día ${ovulationDay + 1}` },
-        { name: 'Lútea', days: lutealLength, class: 'phase-luteal', title: 'Fase lútea: días restantes' }
+        { name: 'Fértil', days: preOvulationFertileLength, class: 'phase-fertile', title: 'Ventana fértil' },
+        { name: 'Ovulación', days: ovulationLength, class: 'phase-ovulation', title: `Ovulación: día ${ovulationDay + 1}` },
+        { name: 'Lútea', days: lutealLength, class: 'phase-luteal', title: 'Fase lútea' }
       ];
 
       phases.forEach((p) => {
@@ -1835,13 +2029,23 @@
           seg.className = `phase-segment ${p.class}`;
           const pct = ((p.days / cycleLength) * 100).toFixed(1);
           seg.style.width = pct + '%';
-          seg.title = `${p.title} (${p.days} días - ${pct}%)`;
-          if (Number(pct) > 7) {
+          seg.title = `${p.title} (${p.days} días)`;
+          if (Number(pct) > 10) {
             seg.textContent = p.name;
           }
           timeline.appendChild(seg);
         }
       });
+
+      const scaleEl = document.getElementById('timelineScale');
+      if (scaleEl) {
+        scaleEl.innerHTML = `
+          <span>Día 1</span>
+          <span>Fértil · día ${fertileStartDay + 1}</span>
+          <span class="timeline-scale-ov">Ovulación · día ${ovulationDay + 1}</span>
+          <span>Día ${cycleLength}</span>
+        `;
+      }
     }
 
     function renderFutureCycles(baseLmp, cycleLength, lutealPhase) {
@@ -1859,9 +2063,9 @@
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><strong>Mes +${i}</strong></td>
+          <td><span class="cycle-month-label">Mes +${i}</span><span class="cycle-day-tag">Día ${ovulationDayInCycle + 1}</span></td>
           <td><span class="cycle-ovulation-text">${formatDate(ovDate)}</span></td>
-          <td><span class="cycle-fertile-text">${formatDate(fStart)} - ${formatDate(fEnd)}</span></td>
+          <td><span class="cycle-fertile-text">${formatDate(fStart)} – ${formatDate(fEnd)}</span></td>
           <td>${formatDate(nextPeriod)}</td>
         `;
         tbody.appendChild(tr);
