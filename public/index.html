@@ -217,6 +217,30 @@
       background: var(--primary-light);
     }
 
+    .session-action-btn.primary {
+      background: var(--btn-bg);
+      color: white;
+      border-color: transparent;
+    }
+
+    .session-action-btn.primary:hover {
+      opacity: 0.92;
+      background: var(--btn-bg);
+      border-color: transparent;
+    }
+
+    .auth-cta-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow);
+    }
+
     .theme-btn {
       margin-left: auto;
       display: inline-flex;
@@ -304,10 +328,78 @@
       gap: 8px;
     }
 
-    /* Autenticación */
+    /* Modal de autenticación opcional */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
     .auth-card {
+      width: 100%;
       max-width: 440px;
-      margin: 0 auto 24px;
+      margin: 0;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--card-title-color);
+    }
+
+    .modal-close-btn {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-close-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .guest-callout {
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .guest-callout p {
+      margin-bottom: 10px;
+    }
+
+    .guest-callout-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .auth-tabs {
@@ -868,6 +960,11 @@
 
   <div class="container">
     <div class="top-bar">
+      <div class="auth-cta-bar" id="guestAuthButtons">
+        <button type="button" class="session-action-btn" id="openLoginBtn" onclick="openAuthModal('login')">Iniciar sesión</button>
+        <button type="button" class="session-action-btn primary" id="openRegisterBtn" onclick="openAuthModal('register')">Crear cuenta</button>
+      </div>
+
       <div class="session-bar" id="userSessionBar" style="display: none;">
         <span class="session-user-label" id="sessionUserLabel">👤 --</span>
         <button type="button" class="session-action-btn" id="logoutBtn" onclick="handleLogout()">Cerrar sesión</button>
@@ -883,49 +980,56 @@
         🌸 Salud Femenina & Fertilidad
       </span>
       <h1>Calculadora de Ovulación</h1>
-      <p>Calcula días fértiles, fecha estimada de ovulación y guarda los registros de cada persona en la nube.</p>
+      <p>Calcula tus días fértiles y fecha estimada de ovulación al instante, o inicia sesión opcionalmente para guardar registros.</p>
     </header>
 
-    <!-- INICIO DE SESIÓN CON CORREO -->
-    <section class="card auth-card" id="authSection" style="display: none;">
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Iniciar sesión</button>
-        <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Crear cuenta</button>
-      </div>
-
-      <div class="status-message" id="authMessage" role="alert"></div>
-
-      <form id="authForm" onsubmit="handleAuthSubmit(event)">
-        <div class="form-group" id="authNameGroup" style="display: none;">
-          <label for="authName">Nombre (opcional)</label>
-          <input type="text" id="authName" placeholder="Tu nombre" autocomplete="name" maxlength="100">
+    <!-- MODAL OPCIONAL DE INICIO DE SESIÓN CON CORREO -->
+    <div class="modal-overlay" id="authModal" style="display: none;" onclick="handleModalBackdropClick(event)" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <section class="card auth-card" id="authSection">
+        <div class="modal-header">
+          <h2 class="modal-title" id="authModalTitle">Cuenta opcional</h2>
+          <button type="button" class="modal-close-btn" id="closeAuthModalBtn" aria-label="Cerrar" onclick="closeAuthModal()">✕</button>
         </div>
 
-        <div class="form-group">
-          <label for="authEmail">Correo electrónico</label>
-          <input type="email" id="authEmail" required placeholder="tu@correo.com" autocomplete="email">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Iniciar sesión</button>
+          <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Crear cuenta</button>
         </div>
 
-        <div class="form-group">
-          <label for="authPassword">Contraseña</label>
-          <input type="password" id="authPassword" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
-        </div>
+        <div class="status-message" id="authMessage" role="alert"></div>
 
-        <div class="form-group" id="confirmPasswordGroup" style="display: none;">
-          <label for="authPasswordConfirm">Confirmar contraseña</label>
-          <input type="password" id="authPasswordConfirm" minlength="6" placeholder="Repite tu contraseña" autocomplete="new-password">
-        </div>
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <div class="form-group" id="authNameGroup" style="display: none;">
+            <label for="authName">Nombre (opcional)</label>
+            <input type="text" id="authName" placeholder="Tu nombre" autocomplete="name" maxlength="100">
+          </div>
 
-        <button type="submit" class="btn" id="authSubmitBtn">Iniciar sesión</button>
-      </form>
+          <div class="form-group">
+            <label for="authEmail">Correo electrónico</label>
+            <input type="email" id="authEmail" required placeholder="tu@correo.com" autocomplete="email">
+          </div>
 
-      <p class="auth-footnote">
-        Tus cuentas y los registros de las personas se guardan de forma persistente en PostgreSQL (Neon).
-      </p>
-    </section>
+          <div class="form-group">
+            <label for="authPassword">Contraseña</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
+          </div>
+
+          <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+            <label for="authPasswordConfirm">Confirmar contraseña</label>
+            <input type="password" id="authPasswordConfirm" minlength="6" placeholder="Repite tu contraseña" autocomplete="new-password">
+          </div>
+
+          <button type="submit" class="btn" id="authSubmitBtn">Iniciar sesión</button>
+        </form>
+
+        <p class="auth-footnote">
+          Puedes usar la calculadora sin registrarte. Inicia sesión solo si deseas guardar registros en PostgreSQL (Neon).
+        </p>
+      </section>
+    </div>
 
     <!-- APLICACIÓN PRINCIPAL -->
-    <div id="appContent" style="display: none;">
+    <div id="appContent">
       <div class="grid">
         <!-- FORMULARIO DE ENTRADA -->
         <section class="card">
@@ -990,26 +1094,33 @@
               <span>💾</span> Guardar persona en la base de datos
             </div>
 
-            <div class="status-message" id="recordFormMessage" role="status"></div>
-
-            <div class="form-group">
-              <label for="personName">Nombre de la persona</label>
-              <input type="text" id="personName" placeholder="Ej. María López" maxlength="120">
+            <div class="guest-callout" id="savePersonGuestPrompt">
+              <p>El registro es opcional: puedes calcular libremente sin cuenta. Inicia sesión solo si quieres guardar personas en la nube.</p>
+              <button type="button" class="session-action-btn primary" onclick="openAuthModal('login')">Iniciar sesión para guardar</button>
             </div>
 
-            <div class="form-group">
-              <label for="personEmail">Correo de la persona (opcional)</label>
-              <input type="email" id="personEmail" placeholder="persona@correo.com">
-            </div>
+            <div id="savePersonFields" style="display: none;">
+              <div class="status-message" id="recordFormMessage" role="status"></div>
 
-            <div class="form-group">
-              <label for="personNotes">Notas (opcional)</label>
-              <textarea id="personNotes" placeholder="Observaciones del ciclo, recordatorios, etc." maxlength="1000"></textarea>
-            </div>
+              <div class="form-group">
+                <label for="personName">Nombre de la persona</label>
+                <input type="text" id="personName" placeholder="Ej. María López" maxlength="120">
+              </div>
 
-            <div class="btn-row">
-              <button type="button" class="btn" id="saveRecordBtn" onclick="savePersonRecord()">Guardar persona</button>
-              <button type="button" class="btn-secondary" id="cancelEditBtn" onclick="cancelEditRecord()" style="display: none;">Cancelar edición</button>
+              <div class="form-group">
+                <label for="personEmail">Correo de la persona (opcional)</label>
+                <input type="email" id="personEmail" placeholder="persona@correo.com">
+              </div>
+
+              <div class="form-group">
+                <label for="personNotes">Notas (opcional)</label>
+                <textarea id="personNotes" placeholder="Observaciones del ciclo, recordatorios, etc." maxlength="1000"></textarea>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn" id="saveRecordBtn" onclick="savePersonRecord()">Guardar persona</button>
+                <button type="button" class="btn-secondary" id="cancelEditBtn" onclick="cancelEditRecord()" style="display: none;">Cancelar edición</button>
+              </div>
             </div>
           </div>
         </section>
@@ -1111,29 +1222,39 @@
           </h2>
         </div>
 
-        <div class="records-toolbar">
-          <input type="search" id="recordsSearch" placeholder="Buscar por nombre, correo o notas..." oninput="renderRecordsTable()">
-          <button type="button" class="btn-secondary" id="refreshRecordsBtn" onclick="loadSavedRecords()">Actualizar</button>
+        <div class="guest-callout" id="recordsGuestBanner">
+          <p>Inicia sesión o crea una cuenta opcional para ver y conservar tus personas registradas en PostgreSQL.</p>
+          <div class="guest-callout-actions">
+            <button type="button" class="session-action-btn primary" onclick="openAuthModal('login')">Iniciar sesión</button>
+            <button type="button" class="session-action-btn" onclick="openAuthModal('register')">Crear cuenta</button>
+          </div>
         </div>
 
-        <div class="records-empty" id="recordsEmpty">
-          Aún no has guardado personas en tu cuenta. Completa los datos del ciclo a la izquierda, escribe un nombre y haz clic en <strong>Guardar persona</strong>.
-        </div>
+        <div id="recordsAuthedBody" style="display: none;">
+          <div class="records-toolbar">
+            <input type="search" id="recordsSearch" placeholder="Buscar por nombre, correo o notas..." oninput="renderRecordsTable()">
+            <button type="button" class="btn-secondary" id="refreshRecordsBtn" onclick="loadSavedRecords()">Actualizar</button>
+          </div>
 
-        <div class="table-wrap" id="recordsTableWrap" style="display: none;">
-          <table class="cycles-table">
-            <thead>
-              <tr>
-                <th>Persona</th>
-                <th>Última regla / Ciclo</th>
-                <th>Ovulación</th>
-                <th>Ventana fértil</th>
-                <th>Próxima regla</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="recordsTableBody"></tbody>
-          </table>
+          <div class="records-empty" id="recordsEmpty">
+            Aún no has guardado personas en tu cuenta. Completa los datos del ciclo a la izquierda, escribe un nombre y haz clic en <strong>Guardar persona</strong>.
+          </div>
+
+          <div class="table-wrap" id="recordsTableWrap" style="display: none;">
+            <table class="cycles-table">
+              <thead>
+                <tr>
+                  <th>Persona</th>
+                  <th>Última regla / Ciclo</th>
+                  <th>Ovulación</th>
+                  <th>Ventana fértil</th>
+                  <th>Próxima regla</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </div>
@@ -1318,7 +1439,7 @@
         });
 
         document.getElementById('authForm').reset();
-        await showAuthenticatedApp(data.user);
+        await setAuthenticatedUI(data.user);
       } catch (err) {
         setMessage('authMessage', 'error', err.message);
       } finally {
@@ -1332,29 +1453,60 @@
       } catch {
         // Ignorar errores de red al cerrar sesión localmente
       }
+      setGuestUI();
+    }
+
+    function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      const modal = document.getElementById('authModal');
+      if (modal) {
+        modal.style.display = 'flex';
+      }
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+      setMessage('authMessage', 'error', '');
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event?.target?.id === 'authModal') {
+        closeAuthModal();
+      }
+    }
+
+    function setGuestUI() {
       currentUser = null;
       savedRecords = [];
+      closeAuthModal();
       cancelEditRecord(true);
-      showAuthScreen();
-    }
 
-    function showAuthScreen() {
       document.getElementById('userSessionBar').style.display = 'none';
-      document.getElementById('appContent').style.display = 'none';
-      document.getElementById('authSection').style.display = 'block';
-      setAuthMode('login');
+      document.getElementById('guestAuthButtons').style.display = 'inline-flex';
+      document.getElementById('savePersonFields').style.display = 'none';
+      document.getElementById('savePersonGuestPrompt').style.display = 'block';
+      document.getElementById('recordsAuthedBody').style.display = 'none';
+      document.getElementById('recordsGuestBanner').style.display = 'block';
+      document.getElementById('recordsCount').textContent = '0';
+      document.getElementById('recordsTableBody').innerHTML = '';
     }
 
-    async function showAuthenticatedApp(user) {
+    async function setAuthenticatedUI(user) {
       currentUser = user;
+      closeAuthModal();
+
       const label = user?.name ? `${user.name} (${user.email})` : user?.email || 'Sesión activa';
       document.getElementById('sessionUserLabel').textContent = `👤 ${label}`;
+      document.getElementById('guestAuthButtons').style.display = 'none';
       document.getElementById('userSessionBar').style.display = 'inline-flex';
-      document.getElementById('authSection').style.display = 'none';
-      document.getElementById('appContent').style.display = 'block';
+      document.getElementById('savePersonGuestPrompt').style.display = 'none';
+      document.getElementById('savePersonFields').style.display = 'block';
+      document.getElementById('recordsGuestBanner').style.display = 'none';
+      document.getElementById('recordsAuthedBody').style.display = 'block';
 
-      setDefaultFormValues();
-      calcularOvulacion();
       await loadSavedRecords();
     }
 
@@ -1387,7 +1539,7 @@
         renderRecordsTable();
       } catch (err) {
         if (err.status === 401) {
-          showAuthScreen();
+          setGuestUI();
           return;
         }
         setMessage('recordFormMessage', 'error', err.message);
@@ -1718,17 +1870,32 @@
 
     async function bootstrapApp() {
       initTheme();
+      setDefaultFormValues();
+      calcularOvulacion();
+      setGuestUI();
+
+      if (window.location && window.location.protocol === 'file:') {
+        return;
+      }
+
       try {
         const session = await apiFetch('/api/auth/me', { method: 'GET' });
         if (session?.authenticated && session.user) {
-          await showAuthenticatedApp(session.user);
-        } else {
-          showAuthScreen();
+          await setAuthenticatedUI(session.user);
         }
       } catch {
-        showAuthScreen();
+        // Mantener modo invitado si no hay sesión o backend local disponible
       }
     }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const modal = document.getElementById('authModal');
+        if (modal && modal.style.display !== 'none') {
+          closeAuthModal();
+        }
+      }
+    });
 
     document.addEventListener('DOMContentLoaded', bootstrapApp);
   </script>

@@ -219,7 +219,12 @@ async function verifyFrontend() {
       },
       addEventListener() {},
     },
-    fetch: async () => ({ ok: true, json: async () => ({ authenticated: false }) }),
+    fetch: async (url) => {
+      if (url === '/api/records') {
+        return { ok: true, json: async () => ({ records: [] }) };
+      }
+      return { ok: true, json: async () => ({ authenticated: false, user: null }) };
+    },
     Date,
     Math,
     Number,
@@ -242,14 +247,42 @@ async function verifyFrontend() {
   assert.equal(sandbox.cycleTheme(), 'light');
   assert.equal(docElAttrs['data-theme'], undefined);
 
-  sandbox.setDefaultFormValues();
-  sandbox.calcularOvulacion();
+  await sandbox.bootstrapApp();
+  assert.notEqual(elements.get('appContent').style.display, 'none');
+  assert.equal(elements.get('authModal').style.display, 'none');
+  assert.equal(elements.get('guestAuthButtons').style.display, 'inline-flex');
+  assert.equal(elements.get('userSessionBar').style.display, 'none');
+  assert.equal(elements.get('savePersonGuestPrompt').style.display, 'block');
+  assert.equal(elements.get('savePersonFields').style.display, 'none');
+  assert.equal(elements.get('recordsGuestBanner').style.display, 'block');
+  assert.equal(elements.get('recordsAuthedBody').style.display, 'none');
   assert.ok(elements.get('resOvulationDate').textContent.length > 0);
   assert.ok(elements.get('resFertileWindow').textContent.length > 0);
   assert.ok(elements.get('timelineBar').children.length > 0);
   assert.equal(elements.get('futureCyclesBody').children.length, 3);
 
-  console.log('✓ Frontend HTML, CSS variables, JS syntax, theme cycling, and calculator verified');
+  sandbox.openAuthModal('login');
+  assert.equal(elements.get('authModal').style.display, 'flex');
+  assert.equal(elements.get('confirmPasswordGroup').style.display, 'none');
+
+  sandbox.openAuthModal('register');
+  assert.equal(elements.get('authModal').style.display, 'flex');
+  assert.equal(elements.get('confirmPasswordGroup').style.display, 'block');
+
+  sandbox.closeAuthModal();
+  assert.equal(elements.get('authModal').style.display, 'none');
+
+  sandbox.openAuthModal('login');
+  await sandbox.setAuthenticatedUI({ id: 1, email: 'test@example.com', name: 'Ana' });
+  assert.equal(elements.get('authModal').style.display, 'none');
+  assert.equal(elements.get('guestAuthButtons').style.display, 'none');
+  assert.equal(elements.get('userSessionBar').style.display, 'inline-flex');
+  assert.equal(elements.get('savePersonGuestPrompt').style.display, 'none');
+  assert.equal(elements.get('savePersonFields').style.display, 'block');
+  assert.equal(elements.get('recordsGuestBanner').style.display, 'none');
+  assert.equal(elements.get('recordsAuthedBody').style.display, 'block');
+
+  console.log('✓ Frontend HTML, CSS variables, JS syntax, theme cycling, guest mode, modal, and calculator verified');
 }
 
 await verifyConfigs();
