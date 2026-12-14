@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/**": {
+      "excludeFiles": "{public,scripts}/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/calculadora_ovulacion.html",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Ovulación y Fertilidad</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #e83e8c;
+      --primary-light: #fce4ec;
+      --primary-dark: #c2185b;
+      --secondary: #8e24aa;
+      --accent-fertile: #10b981;
+      --accent-fertile-bg: #d1fae5;
+      --accent-ovulation: #f59e0b;
+      --accent-ovulation-bg: #fef3c7;
+      --accent-period: #ef4444;
+      --accent-period-bg: #fee2e2;
+      --accent-luteal: #8b5cf6;
+      --accent-luteal-bg: #ede9fe;
+      --btn-bg: linear-gradient(135deg, #e83e8c 0%, #8e24aa 100%);
+      --btn-shadow: 0 4px 14px rgba(232, 62, 140, 0.35);
+      --btn-shadow-hover: 0 6px 20px rgba(232, 62, 140, 0.45);
+      --body-bg: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #eff6ff 100%);
+      --card-bg: #ffffff;
+      --surface-subtle: #f8fafc;
+      --input-bg: #fafafa;
+      --input-focus-bg: #ffffff;
+      --focus-ring: rgba(232, 62, 140, 0.15);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --heading-color: #881337;
+      --card-title-color: #9d174d;
+      --highlight-bg: linear-gradient(135deg, #fff1f2 0%, #fdf4ff 100%);
+      --highlight-border: #fbcfe8;
+      --highlight-date-color: #881337;
+      --highlight-subtext-color: #9f1239;
+      --phase-follicular-bg: #cbd5e1;
+      --phase-follicular-text: #475569;
+      --table-header-bg: #f1f5f9;
+      --table-header-text: #475569;
+      --table-ovulation-text: #d97706;
+      --table-fertile-text: #059669;
+      --disclaimer-bg: #fffbeb;
+      --disclaimer-border: #fde68a;
+      --disclaimer-text: #92400e;
+      --disclaimer-icon: #d97706;
+      --muted-icon: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #b91c1c;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #047857;
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --primary: #f472b6;
+      --primary-light: rgba(244, 114, 182, 0.16);
+      --primary-dark: #f9a8d4;
+      --secondary: #c084fc;
+      --btn-bg: linear-gradient(135deg, #db2777 0%, #7e22ce 100%);
+      --btn-shadow: 0 4px 14px rgba(219, 39, 119, 0.35);
+      --btn-shadow-hover: 0 6px 20px rgba(219, 39, 119, 0.5);
+      --body-bg: linear-gradient(135deg, #090d16 0%, #111827 55%, #171226 100%);
+      --card-bg: #141c2c;
+      --surface-subtle: #1c263b;
+      --input-bg: #0f172a;
+      --input-focus-bg: #162033;
+      --focus-ring: rgba(244, 114, 182, 0.24);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #2a364f;
+      --heading-color: #fce7f3;
+      --card-title-color: #f9a8d4;
+      --highlight-bg: linear-gradient(135deg, rgba(232, 62, 140, 0.16) 0%, rgba(142, 36, 170, 0.18) 100%);
+      --highlight-border: rgba(244, 114, 182, 0.35);
+      --highlight-date-color: #fdf2f8;
+      --highlight-subtext-color: #f9a8d4;
+      --phase-follicular-bg: #475569;
+      --phase-follicular-text: #e2e8f0;
+      --table-header-bg: #1e293b;
+      --table-header-text: #cbd5e1;
+      --table-ovulation-text: #fbbf24;
+      --table-fertile-text: #34d399;
+      --disclaimer-bg: rgba(245, 158, 11, 0.12);
+      --disclaimer-border: rgba(245, 158, 11, 0.32);
+      --disclaimer-text: #fde68a;
+      --disclaimer-icon: #fbbf24;
+      --muted-icon: #475569;
+      --shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.45), 0 8px 12px -6px rgba(0, 0, 0, 0.35);
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --error-border: rgba(248, 113, 113, 0.35);
+      --error-text: #fca5a5;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+      --success-text: #6ee7b7;
+    }
+
+    [data-theme="gray"] {
+      color-scheme: dark;
+      --primary: #ec6fa8;
+      --primary-light: rgba(236, 111, 168, 0.18);
+      --primary-dark: #f5b4d1;
+      --secondary: #b794f4;
+      --btn-bg: linear-gradient(135deg, #c2185b 0%, #7b1fa2 100%);
+      --btn-shadow: 0 4px 14px rgba(194, 24, 91, 0.32);
+      --btn-shadow-hover: 0 6px 20px rgba(194, 24, 91, 0.45);
+      --body-bg: linear-gradient(135deg, #2b2d31 0%, #323439 50%, #3a3d42 100%);
+      --card-bg: #3e4147;
+      --surface-subtle: #484b52;
+      --input-bg: #33363b;
+      --input-focus-bg: #383b41;
+      --focus-ring: rgba(236, 111, 168, 0.25);
+      --text-main: #ededef;
+      --text-muted: #b8bcc4;
+      --border: #565a63;
+      --heading-color: #f4f4f6;
+      --card-title-color: #f3c4da;
+      --highlight-bg: linear-gradient(135deg, rgba(236, 111, 168, 0.16) 0%, rgba(183, 148, 244, 0.16) 100%);
+      --highlight-border: rgba(243, 196, 218, 0.32);
+      --highlight-date-color: #ffffff;
+      --highlight-subtext-color: #f3c4da;
+      --phase-follicular-bg: #6b707a;
+      --phase-follicular-text: #f3f4f6;
+      --table-header-bg: #4a4e56;
+      --table-header-text: #e2e4e9;
+      --table-ovulation-text: #fcd34d;
+      --table-fertile-text: #6ee7b7;
+      --disclaimer-bg: rgba(251, 191, 36, 0.12);
+      --disclaimer-border: rgba(251, 191, 36, 0.3);
+      --disclaimer-text: #f6e09e;
+      --disclaimer-icon: #fbbf24;
+      --muted-icon: #717680;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.28), 0 8px 10px -6px rgba(0, 0, 0, 0.22);
+      --error-bg: rgba(239, 68, 68, 0.16);
+      --error-border: rgba(248, 113, 113, 0.35);
+      --error-text: #fecaca;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --success-border: rgba(52, 211, 153, 0.35);
+      --success-text: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--body-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .session-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+    }
+
+    .session-user-label {
+      color: var(--text-main);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .session-action-btn {
+      background: var(--surface-subtle);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .session-action-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .theme-btn {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    /* Encabezado */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      color: var(--heading-color);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    /* Grid Principal */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: 370px 1fr;
+      }
+    }
+
+    /* Tarjetas */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: background 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--card-title-color);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Autenticación */
+    .auth-card {
+      max-width: 440px;
+      margin: 0 auto 24px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--card-bg);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .status-message {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+      line-height: 1.4;
+    }
+
+    .status-message.error {
+      display: block;
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .status-message.success {
+      display: block;
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .auth-footnote {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Formularios */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    input[type="date"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="search"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    input[type="date"]:focus,
+    input[type="number"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="text"]:focus,
+    input[type="search"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      background: var(--input-focus-bg);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slider-container input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+    }
+
+    .slider-value {
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 44px;
+      text-align: right;
+      font-size: 1.05rem;
+    }
+
+    /* Botones */
+    .btn {
+      width: 100%;
+      background: var(--btn-bg);
+      color: white;
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--btn-shadow-hover);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .save-person-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .save-person-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--card-title-color);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row > button {
+      flex: 1;
+      min-width: 130px;
+    }
+
+    /* Detalles colapsables */
+    details {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+    }
+
+    summary {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details[open] summary {
+      margin-bottom: 12px;
+    }
+
+    /* Resultados */
+    .results-empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+    }
+
+    .results-empty svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      stroke: var(--muted-icon);
+    }
+
+    .highlight-card {
+      background: var(--highlight-bg);
+      border: 1.5px solid var(--highlight-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .highlight-card .label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-dark);
+    }
+
+    .highlight-card .date {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--highlight-date-color);
+      margin: 6px 0;
+    }
+
+    .highlight-card .subtext {
+      font-size: 0.88rem;
+      color: var(--highlight-subtext-color);
+    }
+
+    /* Grid de tarjetas métricas */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .metric-item {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .metric-item.fertile::before { background: var(--accent-fertile); }
+    .metric-item.period::before { background: var(--accent-period); }
+    .metric-item.test::before { background: var(--secondary); }
+
+    .metric-item .title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .metric-item .value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .metric-item .note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Barra visual del ciclo */
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .timeline-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .phase-segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      cursor: help;
+      transition: opacity 0.2s;
+    }
+
+    .phase-segment:hover {
+      opacity: 0.85;
+    }
+
+    .phase-menstruation { background-color: var(--accent-period); }
+    .phase-follicular {
+      background-color: var(--phase-follicular-bg);
+      color: var(--phase-follicular-text);
+      text-shadow: none;
+    }
+    .phase-fertile { background-color: var(--accent-fertile); }
+    .phase-ovulation { background-color: var(--accent-ovulation); }
+    .phase-luteal { background-color: var(--accent-luteal); }
+
+    /* Leyenda de fases */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* Tablas */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .cycles-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .cycles-table th {
+      background: var(--table-header-bg);
+      color: var(--table-header-text);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    .cycles-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .cycles-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cycle-ovulation-text {
+      color: var(--table-ovulation-text);
+      font-weight: 600;
+    }
+
+    .cycle-fertile-text {
+      color: var(--table-fertile-text);
+      font-weight: 600;
+    }
+
+    /* Panel de personas registradas */
+    .records-section {
+      margin-top: 24px;
+    }
+
+    .records-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .records-header .card-title {
+      margin-bottom: 0;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .records-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .records-toolbar input[type="search"] {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .records-toolbar .btn-secondary {
+      width: auto;
+      padding: 10px 14px;
+    }
+
+    .record-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .mini-btn.danger:hover {
+      border-color: var(--accent-period);
+      color: var(--error-text);
+      background: var(--error-bg);
+    }
+
+    .records-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Aviso médico / Disclaimer */
+    .disclaimer {
+      margin-top: 24px;
+      background: var(--disclaimer-bg);
+      border: 1px solid var(--disclaimer-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.8rem;
+      color: var(--disclaimer-text);
+      line-height: 1.4;
+    }
+
+    .disclaimer svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke: var(--disclaimer-icon);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="session-bar" id="userSessionBar" style="display: none;">
+        <span class="session-user-label" id="sessionUserLabel">👤 --</span>
+        <button type="button" class="session-action-btn" id="logoutBtn" onclick="handleLogout()">Cerrar sesión</button>
+      </div>
+
+      <button type="button" class="theme-btn" id="themeToggleBtn" onclick="cycleTheme()" aria-label="Cambiar tema de color">
+        ☀️ Modo Claro
+      </button>
+    </div>
+
+    <header class="header">
+      <span class="badge">
+        🌸 Salud Femenina & Fertilidad
+      </span>
+      <h1>Calculadora de Ovulación</h1>
+      <p>Calcula días fértiles, fecha estimada de ovulación y guarda los registros de cada persona en la nube.</p>
+    </header>
+
+    <!-- INICIO DE SESIÓN CON CORREO -->
+    <section class="card auth-card" id="authSection" style="display: none;">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Iniciar sesión</button>
+        <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Crear cuenta</button>
+      </div>
+
+      <div class="status-message" id="authMessage" role="alert"></div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group" id="authNameGroup" style="display: none;">
+          <label for="authName">Nombre (opcional)</label>
+          <input type="text" id="authName" placeholder="Tu nombre" autocomplete="name" maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Correo electrónico</label>
+          <input type="email" id="authEmail" required placeholder="tu@correo.com" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Contraseña</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
+        </div>
+
+        <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+          <label for="authPasswordConfirm">Confirmar contraseña</label>
+          <input type="password" id="authPasswordConfirm" minlength="6" placeholder="Repite tu contraseña" autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="btn" id="authSubmitBtn">Iniciar sesión</button>
+      </form>
+
+      <p class="auth-footnote">
+        Tus cuentas y los registros de las personas se guardan de forma persistente en PostgreSQL (Neon).
+      </p>
+    </section>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="appContent" style="display: none;">
+      <div class="grid">
+        <!-- FORMULARIO DE ENTRADA -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>📅</span> Datos del Ciclo
+          </h2>
+
+          <form id="ovulationForm" onsubmit="event.preventDefault(); calcularOvulacion();">
+            <div class="form-group">
+              <label for="lastPeriodDate">Primer día de la última regla</label>
+              <input type="date" id="lastPeriodDate" required>
+              <div class="helper-text">Fecha en la que empezó el sangrado más reciente.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="cycleLength">Duración promedio del ciclo</label>
+              <div class="slider-container">
+                <input type="range" id="cycleLength" min="21" max="45" value="28" oninput="updateCycleDisplay(this.value)">
+                <span class="slider-value" id="cycleValue">28 d</span>
+              </div>
+              <div class="helper-text">El ciclo promedio suele durar entre 25 y 35 días (típico: 28 días).</div>
+            </div>
+
+            <details>
+              <summary>⚙️ Datos menores y avanzados (opcional)</summary>
+
+              <div class="form-group" style="margin-top: 14px;">
+                <label for="periodDuration">Duración de la menstruación (sangrado)</label>
+                <div class="slider-container">
+                  <input type="range" id="periodDuration" min="2" max="10" value="5" oninput="updatePeriodDisplay(this.value)">
+                  <span class="slider-value" id="periodValue">5 d</span>
+                </div>
+                <div class="helper-text">Número de días de sangrado (normalmente 3 a 7 días).</div>
+              </div>
+
+              <div class="form-group">
+                <label for="lutealPhase">Duración de la fase lútea</label>
+                <div class="slider-container">
+                  <input type="range" id="lutealPhase" min="10" max="16" value="14" oninput="updateLutealDisplay(this.value)">
+                  <span class="slider-value" id="lutealValue">14 d</span>
+                </div>
+                <div class="helper-text">Días entre la ovulación y la siguiente regla (estándar: 14 días).</div>
+              </div>
+
+              <div class="form-group">
+                <label for="cycleRegularity">Regularidad del ciclo</label>
+                <select id="cycleRegularity">
+                  <option value="regular">Regular (varía menos de 2-3 días)</option>
+                  <option value="irregular">Irregular (varía de mes a mes)</option>
+                </select>
+              </div>
+            </details>
+
+            <div style="margin-top: 18px;">
+              <button type="submit" class="btn">Calcular Días Fértiles</button>
+            </div>
+          </form>
+
+          <!-- GUARDAR PERSONA EN BASE DE DATOS -->
+          <div class="save-person-box">
+            <div class="save-person-title">
+              <span>💾</span> Guardar persona en la base de datos
+            </div>
+
+            <div class="status-message" id="recordFormMessage" role="status"></div>
+
+            <div class="form-group">
+              <label for="personName">Nombre de la persona</label>
+              <input type="text" id="personName" placeholder="Ej. María López" maxlength="120">
+            </div>
+
+            <div class="form-group">
+              <label for="personEmail">Correo de la persona (opcional)</label>
+              <input type="email" id="personEmail" placeholder="persona@correo.com">
+            </div>
+
+            <div class="form-group">
+              <label for="personNotes">Notas (opcional)</label>
+              <textarea id="personNotes" placeholder="Observaciones del ciclo, recordatorios, etc." maxlength="1000"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn" id="saveRecordBtn" onclick="savePersonRecord()">Guardar persona</button>
+              <button type="button" class="btn-secondary" id="cancelEditBtn" onclick="cancelEditRecord()" style="display: none;">Cancelar edición</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN DE RESULTADOS -->
+        <section class="card" id="resultsContainer">
+          <div class="results-empty" id="emptyState">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <p>Ingresa la fecha de la última menstruación y haz clic en <strong>Calcular</strong> para ver el informe de fertilidad.</p>
+          </div>
+
+          <div id="resultsContent" style="display: none;">
+            <div class="highlight-card">
+              <div class="label">✨ Día Estimado de Ovulación</div>
+              <div class="date" id="resOvulationDate">--</div>
+              <div class="subtext" id="resOvulationCycleDay">Día del ciclo: --</div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-item fertile">
+                <div class="title">Ventana Fértil</div>
+                <div class="value" id="resFertileWindow">--</div>
+                <div class="note">Mayor probabilidad de concepción</div>
+              </div>
+
+              <div class="metric-item fertile">
+                <div class="title">Días Pico / Máxima Fertilidad</div>
+                <div class="value" id="resPeakFertile">--</div>
+                <div class="note">Día previo y día de ovulación</div>
+              </div>
+
+              <div class="metric-item period">
+                <div class="title">Próxima Menstruación</div>
+                <div class="value" id="resNextPeriod">--</div>
+                <div class="note">Inicio del siguiente ciclo</div>
+              </div>
+
+              <div class="metric-item test">
+                <div class="title">Test de Embarazo Fiable</div>
+                <div class="value" id="resTestDate">--</div>
+                <div class="note">A partir del primer retraso</div>
+              </div>
+            </div>
+
+            <div class="timeline-title">Distribución Visual del Ciclo</div>
+            <div class="timeline-bar" id="timelineBar"></div>
+
+            <div class="legend">
+              <div class="legend-item">
+                <span class="legend-dot" style="background: var(--accent-period)"></span>
+                <span>Regla</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot" style="background: var(--phase-follicular-bg)"></span>
+                <span>Fase folicular</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot" style="background: var(--accent-fertile)"></span>
+                <span>Ventana fértil</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot" style="background: var(--accent-ovulation)"></span>
+                <span>Ovulación</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot" style="background: var(--accent-luteal)"></span>
+                <span>Fase lútea</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 18px;">
+              <div class="timeline-title">🗓️ Proyección de los Próximos 3 Ciclos</div>
+              <div class="table-wrap">
+                <table class="cycles-table">
+                  <thead>
+                    <tr>
+                      <th>Ciclo</th>
+                      <th>Ovulación</th>
+                      <th>Ventana Fértil</th>
+                      <th>Próxima Regla</th>
+                    </tr>
+                  </thead>
+                  <tbody id="futureCyclesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PERSONAS REGISTRADAS EN NEON POSTGRES -->
+      <section class="card records-section" id="recordsSection">
+        <div class="records-header">
+          <h2 class="card-title">
+            <span>👥</span> Personas Registradas
+            <span class="count-pill" id="recordsCount">0</span>
+          </h2>
+        </div>
+
+        <div class="records-toolbar">
+          <input type="search" id="recordsSearch" placeholder="Buscar por nombre, correo o notas..." oninput="renderRecordsTable()">
+          <button type="button" class="btn-secondary" id="refreshRecordsBtn" onclick="loadSavedRecords()">Actualizar</button>
+        </div>
+
+        <div class="records-empty" id="recordsEmpty">
+          Aún no has guardado personas en tu cuenta. Completa los datos del ciclo a la izquierda, escribe un nombre y haz clic en <strong>Guardar persona</strong>.
+        </div>
+
+        <div class="table-wrap" id="recordsTableWrap" style="display: none;">
+          <table class="cycles-table">
+            <thead>
+              <tr>
+                <th>Persona</th>
+                <th>Última regla / Ciclo</th>
+                <th>Ovulación</th>
+                <th>Ventana fértil</th>
+                <th>Próxima regla</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Advertencia Médica -->
+    <div class="disclaimer">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <div>
+        <strong>Aviso Importante:</strong> Esta calculadora ofrece estimaciones estadísticas basadas en el método del ritmo (Ogino-Knaus) y fases fisiológicas medias. <strong>No debe utilizarse como método anticonceptivo infalible</strong> ni sustituye el criterio de un ginecólogo. Si los ciclos son muy irregulares, factores como estrés, viajes u hormonas pueden modificar las fechas.
+      </div>
+    </div>
+
+    <footer class="footer">
+      Calculadora de Ciclo Menstrual y Ovulación • Vercel Functions + Neon PostgreSQL
+    </footer>
+  </div>
+
+  <script>
+    const THEME_STORAGE_KEY = 'ovulacion_theme';
+    const THEME_ORDER = ['light', 'dark', 'gray'];
+    const THEME_META = {
+      light: { label: '☀️ Modo Claro', nextLabel: 'Cambiar a Modo Oscuro' },
+      dark: { label: '🌙 Modo Oscuro', nextLabel: 'Cambiar a Modo Gris' },
+      gray: { label: '🌫️ Modo Gris', nextLabel: 'Cambiar a Modo Claro' }
+    };
+
+    const memoryStorage = {};
+    let currentAuthMode = 'login';
+    let currentUser = null;
+    let savedRecords = [];
+    let editingRecordId = null;
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch {
+        memoryStorage[key] = String(value);
+      }
+    }
+
+    function applyTheme(theme) {
+      const normalized = THEME_ORDER.includes(theme) ? theme : 'light';
+      if (normalized === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', normalized);
+      }
+
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        const meta = THEME_META[normalized];
+        btn.textContent = meta.label;
+        btn.title = meta.nextLabel;
+        btn.setAttribute('aria-label', meta.nextLabel);
+      }
+
+      safeSetStorage(THEME_STORAGE_KEY, normalized);
+      return normalized;
+    }
+
+    function initTheme() {
+      const saved = safeGetStorage(THEME_STORAGE_KEY);
+      return applyTheme(saved || 'light');
+    }
+
+    function cycleTheme() {
+      const active = document.documentElement.getAttribute('data-theme') || 'light';
+      const idx = THEME_ORDER.indexOf(active);
+      const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+      return applyTheme(next);
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setMessage(elementId, type, text) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.className = 'status-message';
+      el.textContent = '';
+      if (text) {
+        el.classList.add(type === 'success' ? 'success' : 'error');
+        el.textContent = text;
+      }
+    }
+
+    function setAuthMode(mode) {
+      currentAuthMode = mode === 'register' ? 'register' : 'login';
+      const isRegister = currentAuthMode === 'register';
+
+      document.getElementById('tabLogin').classList.toggle('active', !isRegister);
+      document.getElementById('tabRegister').classList.toggle('active', isRegister);
+      document.getElementById('authNameGroup').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('confirmPasswordGroup').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('authPasswordConfirm').required = isRegister;
+      document.getElementById('authPassword').autocomplete = isRegister ? 'new-password' : 'current-password';
+      document.getElementById('authSubmitBtn').textContent = isRegister ? 'Crear cuenta' : 'Iniciar sesión';
+      setMessage('authMessage', 'error', '');
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (options.body && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json';
+      }
+
+      const response = await fetch(url, {
+        credentials: 'same-origin',
+        ...options,
+        headers
+      });
+
+      let payload = null;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+
+      if (!response.ok) {
+        const message = payload?.error || 'Ocurrió un error al comunicarse con el servidor.';
+        const err = new Error(message);
+        err.status = response.status;
+        throw err;
+      }
+
+      return payload;
+    }
+
+    async function handleAuthSubmit(event) {
+      event.preventDefault();
+      setMessage('authMessage', 'error', '');
+
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value.trim();
+      const confirmPassword = document.getElementById('authPasswordConfirm').value;
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setMessage('authMessage', 'error', 'Ingresa un correo electrónico válido.');
+        return;
+      }
+
+      if (password.length < 6) {
+        setMessage('authMessage', 'error', 'La contraseña debe tener al menos 6 caracteres.');
+        return;
+      }
+
+      if (currentAuthMode === 'register' && password !== confirmPassword) {
+        setMessage('authMessage', 'error', 'Las contraseñas no coinciden.');
+        return;
+      }
+
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+
+      try {
+        const endpoint = currentAuthMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const body = currentAuthMode === 'register'
+          ? { email, password, name }
+          : { email, password };
+
+        const data = await apiFetch(endpoint, {
+          method: 'POST',
+          body: JSON.stringify(body)
+        });
+
+        document.getElementById('authForm').reset();
+        await showAuthenticatedApp(data.user);
+      } catch (err) {
+        setMessage('authMessage', 'error', err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch {
+        // Ignorar errores de red al cerrar sesión localmente
+      }
+      currentUser = null;
+      savedRecords = [];
+      cancelEditRecord(true);
+      showAuthScreen();
+    }
+
+    function showAuthScreen() {
+      document.getElementById('userSessionBar').style.display = 'none';
+      document.getElementById('appContent').style.display = 'none';
+      document.getElementById('authSection').style.display = 'block';
+      setAuthMode('login');
+    }
+
+    async function showAuthenticatedApp(user) {
+      currentUser = user;
+      const label = user?.name ? `${user.name} (${user.email})` : user?.email || 'Sesión activa';
+      document.getElementById('sessionUserLabel').textContent = `👤 ${label}`;
+      document.getElementById('userSessionBar').style.display = 'inline-flex';
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('appContent').style.display = 'block';
+
+      setDefaultFormValues();
+      calcularOvulacion();
+      await loadSavedRecords();
+    }
+
+    function setDefaultFormValues() {
+      const today = new Date();
+      const defaultDate = new Date(today);
+      defaultDate.setDate(today.getDate() - 14);
+
+      const yyyy = defaultDate.getFullYear();
+      const mm = String(defaultDate.getMonth() + 1).padStart(2, '0');
+      const dd = String(defaultDate.getDate()).padStart(2, '0');
+      document.getElementById('lastPeriodDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('cycleLength').value = 28;
+      document.getElementById('periodDuration').value = 5;
+      document.getElementById('lutealPhase').value = 14;
+      document.getElementById('cycleRegularity').value = 'regular';
+
+      updateCycleDisplay(28);
+      updatePeriodDisplay(5);
+      updateLutealDisplay(14);
+    }
+
+    async function loadSavedRecords() {
+      const refreshBtn = document.getElementById('refreshRecordsBtn');
+      if (refreshBtn) refreshBtn.disabled = true;
+
+      try {
+        const data = await apiFetch('/api/records', { method: 'GET' });
+        savedRecords = Array.isArray(data?.records) ? data.records : [];
+        renderRecordsTable();
+      } catch (err) {
+        if (err.status === 401) {
+          showAuthScreen();
+          return;
+        }
+        setMessage('recordFormMessage', 'error', err.message);
+      } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+      }
+    }
+
+    function renderRecordsTable() {
+      const search = (document.getElementById('recordsSearch')?.value || '').trim().toLowerCase();
+      const filtered = savedRecords.filter((rec) => {
+        if (!search) return true;
+        const haystack = [rec.person_name, rec.person_email, rec.notes]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(search);
+      });
+
+      document.getElementById('recordsCount').textContent = String(savedRecords.length);
+
+      const emptyEl = document.getElementById('recordsEmpty');
+      const wrapEl = document.getElementById('recordsTableWrap');
+      const tbody = document.getElementById('recordsTableBody');
+
+      if (filtered.length === 0) {
+        emptyEl.style.display = 'block';
+        wrapEl.style.display = 'none';
+        emptyEl.innerHTML = savedRecords.length === 0
+          ? 'Aún no has guardado personas en tu cuenta. Completa los datos del ciclo a la izquierda, escribe un nombre y haz clic en <strong>Guardar persona</strong>.'
+          : 'No se encontraron personas que coincidan con tu búsqueda.';
+        tbody.innerHTML = '';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      wrapEl.style.display = 'block';
+      tbody.innerHTML = '';
+
+      filtered.forEach((rec) => {
+        const tr = document.createElement('tr');
+        const lmpFormatted = formatDate(parseInputDate(rec.last_period_date), { day: 'numeric', month: 'short', year: 'numeric' });
+        const ovFormatted = formatDate(parseInputDate(rec.ovulation_date));
+        const fStartFormatted = formatDate(parseInputDate(rec.fertile_start));
+        const fEndFormatted = formatDate(parseInputDate(rec.fertile_end));
+        const nextPeriodFormatted = formatDate(parseInputDate(rec.next_period_date));
+
+        const emailLine = rec.person_email
+          ? `<div class="record-sub">${escapeHtml(rec.person_email)}</div>`
+          : '';
+        const notesLine = rec.notes
+          ? `<div class="record-sub">${escapeHtml(rec.notes)}</div>`
+          : '';
+
+        tr.innerHTML = `
+          <td>
+            <strong>${escapeHtml(rec.person_name)}</strong>
+            ${emailLine}
+            ${notesLine}
+          </td>
+          <td>
+            ${lmpFormatted}
+            <div class="record-sub">Ciclo ${Number(rec.cycle_length)} d · Regla ${Number(rec.period_duration)} d (${escapeHtml(rec.cycle_regularity)})</div>
+          </td>
+          <td><span class="cycle-ovulation-text">${ovFormatted}</span></td>
+          <td><span class="cycle-fertile-text">${fStartFormatted} - ${fEndFormatted}</span></td>
+          <td>${nextPeriodFormatted}</td>
+          <td>
+            <div class="record-actions">
+              <button type="button" class="mini-btn" onclick="loadRecordIntoForm(${Number(rec.id)})">Cargar / Editar</button>
+              <button type="button" class="mini-btn danger" onclick="deletePersonRecord(${Number(rec.id)})">Eliminar</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function loadRecordIntoForm(recordId) {
+      const rec = savedRecords.find((item) => Number(item.id) === Number(recordId));
+      if (!rec) return;
+
+      editingRecordId = Number(rec.id);
+      document.getElementById('lastPeriodDate').value = rec.last_period_date;
+      document.getElementById('cycleLength').value = rec.cycle_length;
+      document.getElementById('periodDuration').value = rec.period_duration;
+      document.getElementById('lutealPhase').value = rec.luteal_phase;
+      document.getElementById('cycleRegularity').value = rec.cycle_regularity;
+
+      updateCycleDisplay(rec.cycle_length);
+      updatePeriodDisplay(rec.period_duration);
+      updateLutealDisplay(rec.luteal_phase);
+
+      document.getElementById('personName').value = rec.person_name || '';
+      document.getElementById('personEmail').value = rec.person_email || '';
+      document.getElementById('personNotes').value = rec.notes || '';
+
+      document.getElementById('saveRecordBtn').textContent = 'Actualizar registro';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      setMessage('recordFormMessage', 'success', `Editando registro de ${rec.person_name}.`);
+
+      calcularOvulacion();
+      if (typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function cancelEditRecord(silent = false) {
+      editingRecordId = null;
+      const nameEl = document.getElementById('personName');
+      const emailEl = document.getElementById('personEmail');
+      const notesEl = document.getElementById('personNotes');
+      const saveBtn = document.getElementById('saveRecordBtn');
+      const cancelBtn = document.getElementById('cancelEditBtn');
+
+      if (nameEl) nameEl.value = '';
+      if (emailEl) emailEl.value = '';
+      if (notesEl) notesEl.value = '';
+      if (saveBtn) saveBtn.textContent = 'Guardar persona';
+      if (cancelBtn) cancelBtn.style.display = 'none';
+      if (!silent) {
+        setMessage('recordFormMessage', 'success', '');
+      }
+    }
+
+    async function savePersonRecord() {
+      setMessage('recordFormMessage', 'error', '');
+      calcularOvulacion();
+
+      const person_name = document.getElementById('personName').value.trim();
+      const person_email = document.getElementById('personEmail').value.trim();
+      const notes = document.getElementById('personNotes').value.trim();
+      const last_period_date = document.getElementById('lastPeriodDate').value;
+      const cycle_length = parseInt(document.getElementById('cycleLength').value, 10);
+      const period_duration = parseInt(document.getElementById('periodDuration').value, 10);
+      const luteal_phase = parseInt(document.getElementById('lutealPhase').value, 10);
+      const cycle_regularity = document.getElementById('cycleRegularity').value;
+
+      if (!person_name) {
+        setMessage('recordFormMessage', 'error', 'Escribe el nombre de la persona para guardarla.');
+        return;
+      }
+
+      const saveBtn = document.getElementById('saveRecordBtn');
+      saveBtn.disabled = true;
+
+      try {
+        const isEdit = editingRecordId !== null;
+        const payload = {
+          ...(isEdit ? { id: editingRecordId } : {}),
+          person_name,
+          person_email,
+          last_period_date,
+          cycle_length,
+          period_duration,
+          luteal_phase,
+          cycle_regularity,
+          notes
+        };
+
+        await apiFetch('/api/records', {
+          method: isEdit ? 'PUT' : 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        cancelEditRecord(true);
+        setMessage(
+          'recordFormMessage',
+          'success',
+          isEdit ? 'Registro actualizado en PostgreSQL.' : 'Persona guardada en PostgreSQL.'
+        );
+        await loadSavedRecords();
+      } catch (err) {
+        setMessage('recordFormMessage', 'error', err.message);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    async function deletePersonRecord(recordId) {
+      const rec = savedRecords.find((item) => Number(item.id) === Number(recordId));
+      const label = rec ? rec.person_name : 'este registro';
+      if (typeof window.confirm === 'function' && !window.confirm(`¿Eliminar a ${label} de la base de datos?`)) {
+        return;
+      }
+
+      try {
+        await apiFetch(`/api/records?id=${encodeURIComponent(recordId)}`, {
+          method: 'DELETE'
+        });
+        if (editingRecordId === Number(recordId)) {
+          cancelEditRecord(true);
+        }
+        setMessage('recordFormMessage', 'success', 'Registro eliminado.');
+        await loadSavedRecords();
+      } catch (err) {
+        setMessage('recordFormMessage', 'error', err.message);
+      }
+    }
+
+    function updateCycleDisplay(val) {
+      document.getElementById('cycleValue').textContent = val + ' d';
+    }
+
+    function updatePeriodDisplay(val) {
+      document.getElementById('periodValue').textContent = val + ' d';
+    }
+
+    function updateLutealDisplay(val) {
+      document.getElementById('lutealValue').textContent = val + ' d';
+    }
+
+    function formatDate(date, options = { day: 'numeric', month: 'short' }) {
+      return date.toLocaleDateString('es-ES', options);
+    }
+
+    function formatDateFull(date) {
+      return date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function addDays(date, days) {
+      const result = new Date(date);
+      result.setDate(result.getDate() + days);
+      return result;
+    }
+
+    function parseInputDate(dateStr) {
+      const [year, month, day] = dateStr.split('-').map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function calcularOvulacion() {
+      const dateInput = document.getElementById('lastPeriodDate').value;
+      if (!dateInput) return;
+
+      const lmp = parseInputDate(dateInput);
+      const cycleLength = parseInt(document.getElementById('cycleLength').value, 10);
+      const periodDuration = parseInt(document.getElementById('periodDuration').value, 10);
+      const lutealPhase = parseInt(document.getElementById('lutealPhase').value, 10);
+      const isIrregular = document.getElementById('cycleRegularity').value === 'irregular';
+
+      const ovulationDayInCycle = cycleLength - lutealPhase;
+      const ovulationDate = addDays(lmp, ovulationDayInCycle);
+
+      const fertileStart = addDays(ovulationDate, -5);
+      const fertileEnd = addDays(ovulationDate, 1);
+
+      const peakStart = addDays(ovulationDate, -1);
+      const peakEnd = ovulationDate;
+
+      const nextPeriodDate = addDays(lmp, cycleLength);
+      const testDate = addDays(ovulationDate, 14);
+
+      document.getElementById('emptyState').style.display = 'none';
+      document.getElementById('resultsContent').style.display = 'block';
+
+      const ovText = formatDateFull(ovulationDate);
+      document.getElementById('resOvulationDate').textContent = ovText.charAt(0).toUpperCase() + ovText.slice(1);
+      document.getElementById('resOvulationCycleDay').textContent =
+        `Día ${ovulationDayInCycle + 1} de tu ciclo de ${cycleLength} días` +
+        (isIrregular ? ' (Aproximado por irregularidad)' : '');
+
+      document.getElementById('resFertileWindow').textContent = `${formatDate(fertileStart)} - ${formatDate(fertileEnd)}`;
+      document.getElementById('resPeakFertile').textContent = `${formatDate(peakStart)} y ${formatDate(peakEnd)}`;
+      document.getElementById('resNextPeriod').textContent = formatDate(nextPeriodDate, { day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('resTestDate').textContent = `A partir de ${formatDate(testDate)}`;
+
+      renderTimeline(cycleLength, periodDuration, ovulationDayInCycle);
+      renderFutureCycles(lmp, cycleLength, lutealPhase);
+    }
+
+    function renderTimeline(cycleLength, periodDuration, ovulationDay) {
+      const timeline = document.getElementById('timelineBar');
+      timeline.innerHTML = '';
+
+      const fertileStartDay = Math.max(periodDuration, ovulationDay - 5);
+      const follicularLength = Math.max(0, fertileStartDay - periodDuration);
+      const preOvulationFertileLength = Math.max(0, ovulationDay - fertileStartDay);
+      const ovulationLength = 1;
+      const lutealLength = Math.max(0, cycleLength - (ovulationDay + 1));
+
+      const phases = [
+        { name: 'Regla', days: periodDuration, class: 'phase-menstruation', title: `Menstruación: días 1 a ${periodDuration}` },
+        { name: 'Folicular', days: follicularLength, class: 'phase-follicular', title: 'Fase folicular' },
+        { name: 'Fértil', days: preOvulationFertileLength, class: 'phase-fertile', title: 'Ventana Fértil' },
+        { name: 'Ovulación', days: ovulationLength, class: 'phase-ovulation', title: `Día de Ovulación: día ${ovulationDay + 1}` },
+        { name: 'Lútea', days: lutealLength, class: 'phase-luteal', title: 'Fase lútea: días restantes' }
+      ];
+
+      phases.forEach((p) => {
+        if (p.days > 0) {
+          const seg = document.createElement('div');
+          seg.className = `phase-segment ${p.class}`;
+          const pct = ((p.days / cycleLength) * 100).toFixed(1);
+          seg.style.width = pct + '%';
+          seg.title = `${p.title} (${p.days} días - ${pct}%)`;
+          if (Number(pct) > 7) {
+            seg.textContent = p.name;
+          }
+          timeline.appendChild(seg);
+        }
+      });
+    }
+
+    function renderFutureCycles(baseLmp, cycleLength, lutealPhase) {
+      const tbody = document.getElementById('futureCyclesBody');
+      tbody.innerHTML = '';
+
+      const ovulationDayInCycle = cycleLength - lutealPhase;
+
+      for (let i = 1; i <= 3; i++) {
+        const cycleLmp = addDays(baseLmp, cycleLength * i);
+        const ovDate = addDays(cycleLmp, ovulationDayInCycle);
+        const fStart = addDays(ovDate, -5);
+        const fEnd = addDays(ovDate, 1);
+        const nextPeriod = addDays(cycleLmp, cycleLength);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>Mes +${i}</strong></td>
+          <td><span class="cycle-ovulation-text">${formatDate(ovDate)}</span></td>
+          <td><span class="cycle-fertile-text">${formatDate(fStart)} - ${formatDate(fEnd)}</span></td>
+          <td>${formatDate(nextPeriod)}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function bootstrapApp() {
+      initTheme();
+      try {
+        const session = await apiFetch('/api/auth/me', { method: 'GET' });
+        if (session?.authenticated && session.user) {
+          await showAuthenticatedApp(session.user);
+        } else {
+          showAuthScreen();
+        }
+      } catch {
+        showAuthScreen();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', bootstrapApp);
+  </script>
+</body>
+</html>
