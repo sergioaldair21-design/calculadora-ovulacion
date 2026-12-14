@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-14T20:08:30.643Z",
+        "reason": "Intentional pairing with Newsreader and JetBrains Mono from user-approved unslop design direction"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-14T20:08:30.722Z",
+        "reason": "Intentional warm paper palette from user-approved unslop design direction"
+      }
+    ]
+  }
+}
