@@ -261,6 +261,27 @@ async function verifyFrontend() {
   assert.ok(elements.get('timelineBar').children.length > 0);
   assert.equal(elements.get('futureCyclesBody').children.length, 3);
 
+  // El mapa, la barra y la fecha del test deben ser coherentes en todo el rango permitido
+  for (let cycle = 21; cycle <= 45; cycle++) {
+    for (let period = 2; period <= 10; period++) {
+      for (let luteal = 10; luteal <= 16; luteal++) {
+        const ctx = `ciclo ${cycle}, regla ${period}, lútea ${luteal}`;
+        const ovDay = cycle - luteal;
+        for (let day = 0; day < cycle; day++) {
+          const { key } = sandbox.getDayPhaseMeta(day, period, ovDay);
+          const isFertile = ['fertile', 'peak', 'ovulation'].includes(key);
+          assert.equal(isFertile, day >= ovDay - 5 && day <= ovDay + 1, `Día ${day + 1} (${ctx})`);
+        }
+        const total = sandbox
+          .buildPhaseSegments(cycle, period, ovDay)
+          .reduce((sum, seg) => sum + seg.days, 0);
+        assert.equal(total, cycle, `La barra no suma el ciclo (${ctx})`);
+        const testDay = sandbox.getTestDayInCycle(cycle, luteal);
+        assert.ok(testDay >= cycle && testDay >= ovDay + 14, `Test demasiado pronto (${ctx})`);
+      }
+    }
+  }
+
   sandbox.openAuthModal('login');
   assert.equal(elements.get('authModal').style.display, 'flex');
   assert.equal(elements.get('confirmPasswordGroup').style.display, 'none');

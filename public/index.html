@@ -2989,14 +2989,16 @@
         a.getDate() === b.getDate();
     }
 
-    function getDayPhaseMeta(dayIdx, periodDuration, fertileStartDay, ovulationDay) {
+    function getDayPhaseMeta(dayIdx, periodDuration, ovulationDay) {
+      const fertileStartDay = ovulationDay - 5;
+      const overlapNote = dayIdx < periodDuration ? ' · coincide con la menstruación' : '';
       if (dayIdx === ovulationDay) {
         return {
           key: 'ovulation',
           className: 'phase-ovulation',
           dotColor: 'var(--phase-ovulation)',
           label: 'Día de ovulación',
-          note: 'Máxima probabilidad de concepción'
+          note: 'Máxima probabilidad de concepción' + overlapNote
         };
       }
       if (dayIdx === ovulationDay - 1 || dayIdx === ovulationDay + 1) {
@@ -3005,7 +3007,7 @@
           className: 'phase-peak',
           dotColor: 'var(--phase-fertile)',
           label: 'Fertilidad máxima',
-          note: dayIdx < ovulationDay ? 'Día previo a la ovulación' : 'Último día de ventana fértil'
+          note: (dayIdx < ovulationDay ? 'Día previo a la ovulación' : 'Último día de ventana fértil') + overlapNote
         };
       }
       if (dayIdx >= fertileStartDay && dayIdx < ovulationDay) {
@@ -3014,7 +3016,7 @@
           className: 'phase-fertile',
           dotColor: 'var(--phase-fertile)',
           label: 'Ventana fértil',
-          note: 'Probabilidad alta de concepción'
+          note: 'Probabilidad alta de concepción' + overlapNote
         };
       }
       if (dayIdx < periodDuration) {
@@ -3042,6 +3044,29 @@
         label: 'Fase lútea',
         note: 'Baja probabilidad de embarazo'
       };
+    }
+
+    // Agrupa los días consecutivos de la misma fase; la suma siempre es cycleLength
+    function buildPhaseSegments(cycleLength, periodDuration, ovulationDay) {
+      const segments = [];
+      for (let i = 0; i < cycleLength; i++) {
+        const meta = getDayPhaseMeta(i, periodDuration, ovulationDay);
+        const isFertile = meta.key === 'fertile' || meta.key === 'peak';
+        const className = isFertile ? 'phase-fertile' : meta.className;
+        const label = isFertile ? 'Ventana fértil' : meta.label;
+        const last = segments[segments.length - 1];
+        if (last && last.class === className) {
+          last.days += 1;
+        } else {
+          segments.push({ days: 1, class: className, title: label });
+        }
+      }
+      return segments;
+    }
+
+    // Nunca antes de la próxima regla ni de 14 días tras la ovulación
+    function getTestDayInCycle(cycleLength, lutealPhase) {
+      return cycleLength - lutealPhase + Math.max(14, lutealPhase);
     }
 
     function selectCycleDay(dayIdx) {
@@ -3097,7 +3122,7 @@
 
       const nextPeriodDate = addDays(lmp, cycleLength);
       const cycleEndDate = addDays(lmp, cycleLength - 1);
-      const testDate = addDays(ovulationDate, 14);
+      const testDate = addDays(lmp, getTestDayInCycle(cycleLength, lutealPhase));
 
       document.getElementById('emptyState').style.display = 'none';
       document.getElementById('resultsContent').style.display = 'block';
@@ -3129,30 +3154,15 @@
     function renderTimeline(lmp, cycleLength, periodDuration, ovulationDay) {
       const propBar = document.getElementById('cycleProportionalBar');
       const grid = document.getElementById('timelineBar');
-      const fertileStartDay = Math.max(periodDuration, ovulationDay - 5);
-      const follicularLength = Math.max(0, fertileStartDay - periodDuration);
-      const preOvulationFertileLength = Math.max(0, ovulationDay - fertileStartDay);
-      const ovulationLength = 1;
-      const lutealLength = Math.max(0, cycleLength - (ovulationDay + 1));
 
       if (propBar) {
         propBar.innerHTML = '';
-        const phases = [
-          { days: periodDuration, class: 'phase-menstruation', title: `Menstruación: días 1 a ${periodDuration}` },
-          { days: follicularLength, class: 'phase-follicular', title: 'Fase folicular' },
-          { days: preOvulationFertileLength, class: 'phase-fertile', title: 'Ventana fértil' },
-          { days: ovulationLength, class: 'phase-ovulation', title: `Ovulación: día ${ovulationDay + 1}` },
-          { days: lutealLength, class: 'phase-luteal', title: 'Fase lútea' }
-        ];
-
-        phases.forEach((p) => {
-          if (p.days > 0) {
-            const seg = document.createElement('div');
-            seg.className = `phase-segment ${p.class}`;
-            seg.style.width = `${((p.days / cycleLength) * 100).toFixed(2)}%`;
-            seg.title = `${p.title} (${p.days} días)`;
-            propBar.appendChild(seg);
-          }
+        buildPhaseSegments(cycleLength, periodDuration, ovulationDay).forEach((p) => {
+          const seg = document.createElement('div');
+          seg.className = `phase-segment ${p.class}`;
+          seg.style.width = `${((p.days / cycleLength) * 100).toFixed(2)}%`;
+          seg.title = `${p.title} (${p.days} ${p.days === 1 ? 'día' : 'días'})`;
+          propBar.appendChild(seg);
         });
       }
 
@@ -3164,7 +3174,7 @@
 
       for (let i = 0; i < cycleLength; i++) {
         const dayDate = addDays(lmp, i);
-        const meta = getDayPhaseMeta(i, periodDuration, fertileStartDay, ovulationDay);
+        const meta = getDayPhaseMeta(i, periodDuration, ovulationDay);
         const isToday = isSameLocalDay(dayDate, today);
         const isMonthStart = i === 0 || dayDate.getMonth() !== prevMonth;
         prevMonth = dayDate.getMonth();
@@ -3217,10 +3227,6 @@
       }
 
       const ovulationDayInCycle = cycleLength - lutealPhase;
-      const fertileStartDay = Math.max(periodDuration, ovulationDayInCycle - 5);
-      const follicularLength = Math.max(0, fertileStartDay - periodDuration);
-      const preOvulationFertileLength = Math.max(0, ovulationDayInCycle - fertileStartDay);
-      const lutealLength = Math.max(0, cycleLength - (ovulationDayInCycle + 1));
 
       const nextCycleOvDate = addDays(addDays(baseLmp, cycleLength), ovulationDayInCycle);
       const previewEl = document.getElementById('nextCyclePreviewDate');
@@ -3245,17 +3251,10 @@
         if (listEl) {
           const row = document.createElement('div');
           row.className = 'projection-row';
-          const barSegments = [
-            { days: periodDuration, class: 'phase-menstruation', title: `Menstruación (${periodDuration} días)` },
-            { days: follicularLength, class: 'phase-follicular', title: `Fase folicular (${follicularLength} días)` },
-            { days: preOvulationFertileLength, class: 'phase-fertile', title: `Ventana fértil (${preOvulationFertileLength} días)` },
-            { days: 1, class: 'phase-ovulation', title: `Ovulación: ${formatDate(ovDate)}` },
-            { days: lutealLength, class: 'phase-luteal', title: `Fase lútea (${lutealLength} días)` }
-          ]
-            .filter((seg) => seg.days > 0)
+          const barSegments = buildPhaseSegments(cycleLength, periodDuration, ovulationDayInCycle)
             .map((seg) => {
               const pct = ((seg.days / cycleLength) * 100).toFixed(2);
-              return `<div class="phase-segment ${seg.class}" style="width: ${pct}%;" title="${seg.title}"></div>`;
+              return `<div class="phase-segment ${seg.class}" style="width: ${pct}%;" title="${seg.title} (${seg.days} ${seg.days === 1 ? 'día' : 'días'})"></div>`;
             })
             .join('');
 
