@@ -6,7 +6,7 @@
   <title>Calculadora de Ovulación y Fertilidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -33,7 +33,7 @@
       <div class="top-actions">
         <div class="auth-cta-bar" id="guestAuthButtons">
           <button type="button" class="nav-btn" id="openLoginBtn" onclick="openAuthModal('login')">Iniciar sesión</button>
-          <button type="button" class="nav-btn primary" id="openRegisterBtn" onclick="openAuthModal('register')">Crear cuenta</button>
+          <button type="button" class="nav-btn outlined" id="openRegisterBtn" onclick="openAuthModal('register')">Crear cuenta</button>
         </div>
 
         <div class="session-bar" id="userSessionBar" style="display: none;">
@@ -103,7 +103,7 @@
         </form>
 
         <p class="auth-footnote">
-          Puedes usar la calculadora sin registrarte. Inicia sesión solo si deseas guardar registros en PostgreSQL.
+          Puedes usar la calculadora sin registrarte. Inicia sesión solo si quieres guardar personas en tu cuenta.
         </p>
       </section>
     </div>
@@ -202,8 +202,8 @@
             <h3 class="save-person-title">Guardar persona</h3>
 
             <div class="guest-note" id="savePersonGuestPrompt">
-              <p>El registro es opcional: puedes calcular libremente sin cuenta. Inicia sesión solo si quieres guardar personas en la nube.</p>
-              <button type="button" class="nav-btn primary" onclick="openAuthModal('login')">Iniciar sesión para guardar</button>
+              <p>El registro es opcional: puedes calcular libremente sin cuenta. Inicia sesión solo si quieres guardar personas en tu cuenta.</p>
+              <button type="button" class="nav-btn outlined" onclick="openAuthModal('login')">Iniciar sesión para guardar</button>
             </div>
 
             <div id="savePersonFields" style="display: none;">
@@ -225,7 +225,7 @@
               </div>
 
               <div class="btn-row">
-                <button type="button" class="btn" id="saveRecordBtn" onclick="savePersonRecord()">Guardar persona</button>
+                <button type="button" class="btn-secondary" id="saveRecordBtn" onclick="savePersonRecord()">Guardar persona</button>
                 <button type="button" class="btn-secondary" id="cancelEditBtn" onclick="cancelEditRecord()" style="display: none;">Cancelar edición</button>
               </div>
             </div>
@@ -377,20 +377,20 @@
         </section>
       </div>
 
-      <!-- VISTA 3: PERSONAS REGISTRADAS EN NEON POSTGRES -->
+      <!-- VISTA 3: PERSONAS REGISTRADAS -->
       <div class="view-panel" id="viewRecords" role="tabpanel" aria-labelledby="tabViewRecords" style="display: none;">
         <header class="header">
           <h2 class="view-title">
             <span>Personas registradas</span>
             <span class="count-meta" id="recordsCount">0</span>
           </h2>
-          <p>Consulta, carga o actualiza los ciclos guardados en PostgreSQL</p>
+          <p>Consulta, carga o actualiza los ciclos guardados en tu cuenta</p>
         </header>
 
         <section class="card records-section" id="recordsSection">
           <div id="recordsGuestBanner">
             <div class="records-guest-row">
-              <p>Inicia sesión o crea una cuenta opcional para consultar y conservar tus personas registradas en PostgreSQL.</p>
+              <p>Inicia sesión o crea una cuenta opcional para guardar y consultar a tus personas registradas.</p>
               <div class="guest-actions">
                 <button type="button" class="nav-btn outlined" onclick="openAuthModal('login')">Iniciar sesión</button>
                 <button type="button" class="nav-btn primary" onclick="openAuthModal('register')">Crear cuenta</button>
@@ -441,7 +441,7 @@
     </div>
 
     <footer class="footer">
-      Calculadora de ciclo menstrual y ovulación · Vercel Functions y PostgreSQL
+      Calculadora de ciclo menstrual y ovulación
     </footer>
   </div>
 

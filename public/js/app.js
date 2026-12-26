@@ -517,7 +517,7 @@ async function savePersonRecord() {
     setMessage(
       'recordFormMessage',
       'success',
-      isEdit ? 'Registro actualizado en PostgreSQL' : 'Persona guardada en PostgreSQL'
+      isEdit ? 'Registro actualizado en tu cuenta' : 'Persona guardada en tu cuenta'
     );
     await loadSavedRecords();
   } catch (err) {
@@ -880,7 +880,7 @@ function renderFutureCycles(baseLmp, cycleLength, periodDuration, lutealPhase) {
 
       row.innerHTML = `
         <div class="projection-row-head">
-          <div class="projection-row-title">Mes +${i}</div>
+          <div class="projection-row-title">Ciclo ${i}</div>
           <div class="projection-row-range">${formatDate(cycleLmp)} – ${formatDate(cycleEnd)}</div>
         </div>
         <div class="proportional-bar" aria-hidden="true">${barSegments}</div>
@@ -891,7 +891,7 @@ function renderFutureCycles(baseLmp, cycleLength, periodDuration, lutealPhase) {
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><span class="cycle-month-label">Mes +${i}</span><span class="cycle-day-tag">Día ${ovulationDayInCycle + 1}</span></td>
+      <td><span class="cycle-month-label">Ciclo ${i}</span><span class="cycle-day-tag">Día ${ovulationDayInCycle + 1}</span></td>
       <td class="col-start-date">${formatDate(cycleLmp)}</td>
       <td><span class="cycle-ovulation-text">${formatDate(ovDate)}</span></td>
       <td><span class="cycle-fertile-text">${formatDate(fStart)} – ${formatDate(fEnd)}</span></td>
