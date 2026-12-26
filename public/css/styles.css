@@ -1,188 +1,195 @@
 :root {
   color-scheme: light;
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Mineral linen & archival paper ramp */
-  --bg: #f4f5f2;
-  --card-bg: #fcfcfa;
-  --surface-rail: #eff1ec;
-  --surface-subtle: #e9ece6;
-  --surface-hover: #dfe4dc;
-  --input-bg: #fcfcfa;
+  --bg: #fbeeec;
+  --card-bg: #fffbfa;
+  --surface-rail: #fdf4f2;
+  --surface-subtle: #f7e3e0;
+  --surface-hover: #f1d6d2;
+  --input-bg: #ffffff;
   --input-focus-bg: #ffffff;
 
-  /* Three text roles (WCAG AA >= 4.8:1 across surfaces) */
-  --text-main: #1a1f1d;
-  --text-secondary: #434d48;
-  --text-muted: #56605b;
+  --text-main: #3b2230;
+  --text-secondary: #654a58;
+  --text-muted: #765a68;
 
-  /* Quiet hairline borders */
-  --border: rgba(26, 31, 29, 0.10);
-  --border-strong: rgba(26, 31, 29, 0.22);
+  --border: rgba(59, 34, 48, 0.11);
+  --border-strong: rgba(59, 34, 48, 0.26);
 
-  /* Single muted carmine accent reserved for ovulation */
-  --accent: #9e3549;
-  --accent-soft: rgba(158, 53, 73, 0.10);
-  --accent-text: #862739;
-  --ovulation-fill-text: #fcfcfa;
+  /* Ciruela: ovulación y acciones principales */
+  --accent: #8a2f5b;
+  --accent-soft: rgba(138, 47, 91, 0.09);
+  --accent-text: #7c2850;
+  --ovulation-fill-text: #fffbfa;
 
-  /* Primary button: mineral ink fill */
-  --btn-primary-bg: #1a1f1d;
-  --btn-primary-hover: #2d3532;
-  --btn-primary-text: #fcfcfa;
+  --btn-primary-bg: #8a2f5b;
+  --btn-primary-hover: #722449;
+  --btn-primary-text: #fffbfa;
 
-  /* Botanical & clinical cycle semantics */
-  --phase-period: #b64c4c;
-  --phase-period-soft: rgba(182, 76, 76, 0.10);
-  --phase-period-text: #8c2f2f;
-  --phase-follicular: #d8ddd6;
-  --phase-follicular-text: #434d48;
-  --phase-fertile: #2f6f5b;
-  --phase-fertile-soft: rgba(47, 111, 91, 0.11);
-  --phase-peak-soft: rgba(47, 111, 91, 0.19);
-  --phase-ovulation: #9e3549;
-  --phase-luteal: #9aa39d;
-  --phase-luteal-soft: rgba(26, 31, 29, 0.055);
+  /* Fases: coral = regla, verde = fértil, ciruela = ovulación */
+  --phase-period: #e0705f;
+  --phase-period-soft: rgba(224, 112, 95, 0.13);
+  --phase-period-border: rgba(224, 112, 95, 0.34);
+  --phase-period-text: #96372a;
+  --phase-follicular: #ecd9d6;
+  --phase-follicular-text: #654a58;
+  --phase-fertile: #3f8a72;
+  --phase-fertile-soft: rgba(63, 138, 114, 0.13);
+  --phase-fertile-border: rgba(63, 138, 114, 0.3);
+  --phase-peak-soft: rgba(63, 138, 114, 0.24);
+  --phase-peak-border: rgba(63, 138, 114, 0.55);
+  --phase-ovulation: #8a2f5b;
+  --phase-luteal: #bfa3b4;
+  --phase-luteal-soft: rgba(191, 163, 180, 0.13);
 
-  /* Table, row states & status semantics */
-  --table-header-bg: #eff1ec;
-  --table-ovulation-text: #862739;
-  --table-fertile-text: #1e5241;
-  --row-hover: rgba(26, 31, 29, 0.03);
-  --row-active: rgba(158, 53, 73, 0.07);
-  --error-bg: rgba(182, 76, 76, 0.09);
-  --error-border: rgba(182, 76, 76, 0.30);
-  --error-text: #8f2929;
-  --success-bg: rgba(47, 111, 91, 0.10);
-  --success-border: rgba(47, 111, 91, 0.30);
-  --success-text: #1f5745;
-  --disclaimer-bg: #eff1ec;
-  --disclaimer-text: #434d48;
+  --table-header-bg: #f7e3e0;
+  --table-ovulation-text: #7c2850;
+  --table-fertile-text: #1f5d4a;
+  --row-hover: rgba(59, 34, 48, 0.035);
+  --row-active: rgba(138, 47, 91, 0.1);
+  --error-bg: rgba(224, 112, 95, 0.13);
+  --error-border: rgba(224, 112, 95, 0.36);
+  --error-text: #96372a;
+  --success-bg: rgba(63, 138, 114, 0.13);
+  --success-border: rgba(63, 138, 114, 0.34);
+  --success-text: #1f5d4a;
+  --disclaimer-bg: #fdf4f2;
+  --disclaimer-text: #654a58;
 
-  --shadow-sheet: 0 1px 2px rgba(26, 31, 29, 0.04), 0 12px 32px rgba(26, 31, 29, 0.04);
-  --shadow-sm: 0 1px 2px rgba(26, 31, 29, 0.05);
-  --shadow-modal: 0 20px 48px rgba(18, 22, 20, 0.18);
-  --radius-panel: 16px;
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --radius-small: 6px;
+  --shadow-sheet: 0 2px 4px rgba(138, 47, 91, 0.04), 0 16px 40px rgba(138, 47, 91, 0.08);
+  --shadow-sm: 0 1px 3px rgba(138, 47, 91, 0.14);
+  --shadow-modal: 0 24px 56px rgba(59, 34, 48, 0.24);
+  --radius-panel: 28px;
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --radius-small: 10px;
+  --radius-pill: 999px;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #131615;
-  --card-bg: #191d1b;
-  --surface-rail: #161a18;
-  --surface-subtle: #212624;
-  --surface-hover: #2a302d;
-  --input-bg: #131615;
-  --input-focus-bg: #1c211f;
+  --bg: #211720;
+  --card-bg: #2b1f2a;
+  --surface-rail: #271c26;
+  --surface-subtle: #382a37;
+  --surface-hover: #453443;
+  --input-bg: #211720;
+  --input-focus-bg: #312430;
 
-  --text-main: #eef1ee;
-  --text-secondary: #b5bdb8;
-  --text-muted: #939d97;
+  --text-main: #f8ecef;
+  --text-secondary: #d3bfc9;
+  --text-muted: #b8a1ae;
 
-  --border: rgba(238, 241, 238, 0.09);
-  --border-strong: rgba(238, 241, 238, 0.20);
+  --border: rgba(248, 236, 239, 0.1);
+  --border-strong: rgba(248, 236, 239, 0.24);
 
-  --accent: #df7688;
-  --accent-soft: rgba(223, 118, 136, 0.15);
-  --accent-text: #efa7b4;
-  --ovulation-fill-text: #171214;
+  /* Ciruela: ovulación y acciones principales */
+  --accent: #e58fb4;
+  --accent-soft: rgba(229, 143, 180, 0.13);
+  --accent-text: #f3b3cd;
+  --ovulation-fill-text: #2b1420;
 
-  --btn-primary-bg: #eef1ee;
-  --btn-primary-hover: #d7ddd9;
-  --btn-primary-text: #131615;
+  --btn-primary-bg: #e58fb4;
+  --btn-primary-hover: #f0a9c6;
+  --btn-primary-text: #2b1420;
 
-  --phase-period: #cf6f6f;
-  --phase-period-soft: rgba(207, 111, 111, 0.16);
-  --phase-period-text: #f2a9a9;
-  --phase-follicular: #303734;
-  --phase-follicular-text: #b5bdb8;
-  --phase-fertile: #5aa188;
-  --phase-fertile-soft: rgba(90, 161, 136, 0.16);
-  --phase-peak-soft: rgba(90, 161, 136, 0.26);
-  --phase-ovulation: #df7688;
-  --phase-luteal: #5d6661;
-  --phase-luteal-soft: rgba(238, 241, 238, 0.075);
+  /* Fases: coral = regla, verde = fértil, ciruela = ovulación */
+  --phase-period: #ea8a78;
+  --phase-period-soft: rgba(234, 138, 120, 0.17);
+  --phase-period-border: rgba(234, 138, 120, 0.34);
+  --phase-period-text: #f8b9ac;
+  --phase-follicular: #4a3a48;
+  --phase-follicular-text: #d3bfc9;
+  --phase-fertile: #6dba9e;
+  --phase-fertile-soft: rgba(109, 186, 158, 0.17);
+  --phase-fertile-border: rgba(109, 186, 158, 0.3);
+  --phase-peak-soft: rgba(109, 186, 158, 0.28);
+  --phase-peak-border: rgba(109, 186, 158, 0.55);
+  --phase-ovulation: #e58fb4;
+  --phase-luteal: #8a7286;
+  --phase-luteal-soft: rgba(138, 114, 134, 0.17);
 
-  --table-header-bg: #212624;
-  --table-ovulation-text: #efa7b4;
-  --table-fertile-text: #8ed1b9;
-  --row-hover: rgba(238, 241, 238, 0.035);
-  --row-active: rgba(223, 118, 136, 0.11);
-  --error-bg: rgba(207, 111, 111, 0.13);
-  --error-border: rgba(207, 111, 111, 0.34);
-  --error-text: #f2a9a9;
-  --success-bg: rgba(90, 161, 136, 0.15);
-  --success-border: rgba(90, 161, 136, 0.34);
-  --success-text: #95d5be;
-  --disclaimer-bg: #191d1b;
-  --disclaimer-text: #b5bdb8;
+  --table-header-bg: #382a37;
+  --table-ovulation-text: #f3b3cd;
+  --table-fertile-text: #9bdcc4;
+  --row-hover: rgba(248, 236, 239, 0.035);
+  --row-active: rgba(229, 143, 180, 0.1);
+  --error-bg: rgba(234, 138, 120, 0.13);
+  --error-border: rgba(234, 138, 120, 0.36);
+  --error-text: #f8b9ac;
+  --success-bg: rgba(109, 186, 158, 0.13);
+  --success-border: rgba(109, 186, 158, 0.34);
+  --success-text: #9bdcc4;
+  --disclaimer-bg: #271c26;
+  --disclaimer-text: #d3bfc9;
 
   --shadow-sheet: none;
   --shadow-sm: none;
-  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.52);
+  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="gray"] {
   color-scheme: dark;
-  --bg: #2a2d2f;
-  --card-bg: #323639;
-  --surface-rail: #2e3235;
-  --surface-subtle: #3b4044;
-  --surface-hover: #464c50;
-  --input-bg: #2a2d2f;
-  --input-focus-bg: #35393d;
+  --bg: #363233;
+  --card-bg: #403b3c;
+  --surface-rail: #3b3637;
+  --surface-subtle: #4b4546;
+  --surface-hover: #575051;
+  --input-bg: #363233;
+  --input-focus-bg: #464041;
 
-  --text-main: #eff1f2;
-  --text-secondary: #c5cacd;
-  --text-muted: #b2b9be;
+  --text-main: #f7f1f0;
+  --text-secondary: #d9cfce;
+  --text-muted: #c9bdbc;
 
-  --border: rgba(239, 241, 242, 0.10);
-  --border-strong: rgba(239, 241, 242, 0.22);
+  --border: rgba(247, 241, 240, 0.11);
+  --border-strong: rgba(247, 241, 240, 0.25);
 
-  --accent: #e38393;
-  --accent-soft: rgba(227, 131, 147, 0.16);
-  --accent-text: #f3b5c0;
-  --ovulation-fill-text: #1b1617;
+  /* Ciruela: ovulación y acciones principales */
+  --accent: #eb9dbd;
+  --accent-soft: rgba(235, 157, 189, 0.13);
+  --accent-text: #f7c0d5;
+  --ovulation-fill-text: #2b1822;
 
-  --btn-primary-bg: #eff1f2;
-  --btn-primary-hover: #dae0e3;
-  --btn-primary-text: #222527;
+  --btn-primary-bg: #eb9dbd;
+  --btn-primary-hover: #f3b4cd;
+  --btn-primary-text: #2b1822;
 
-  --phase-period: #d87c7c;
-  --phase-period-soft: rgba(216, 124, 124, 0.18);
-  --phase-period-text: #f7b8b8;
-  --phase-follicular: #4c5256;
-  --phase-follicular-text: #d6dbde;
-  --phase-fertile: #69ae95;
-  --phase-fertile-soft: rgba(105, 174, 149, 0.18);
-  --phase-peak-soft: rgba(105, 174, 149, 0.28);
-  --phase-ovulation: #e38393;
-  --phase-luteal: #70777c;
-  --phase-luteal-soft: rgba(239, 241, 242, 0.095);
+  /* Fases: coral = regla, verde = fértil, ciruela = ovulación */
+  --phase-period: #ef9786;
+  --phase-period-soft: rgba(239, 151, 134, 0.17);
+  --phase-period-border: rgba(239, 151, 134, 0.34);
+  --phase-period-text: #fbc6bb;
+  --phase-follicular: #5f5758;
+  --phase-follicular-text: #d9cfce;
+  --phase-fertile: #7cc4aa;
+  --phase-fertile-soft: rgba(124, 196, 170, 0.17);
+  --phase-fertile-border: rgba(124, 196, 170, 0.3);
+  --phase-peak-soft: rgba(124, 196, 170, 0.28);
+  --phase-peak-border: rgba(124, 196, 170, 0.55);
+  --phase-ovulation: #eb9dbd;
+  --phase-luteal: #978789;
+  --phase-luteal-soft: rgba(151, 135, 137, 0.17);
 
-  --table-header-bg: #3b4044;
-  --table-ovulation-text: #f3b5c0;
-  --table-fertile-text: #9edac4;
-  --row-hover: rgba(239, 241, 242, 0.04);
-  --row-active: rgba(227, 131, 147, 0.13);
-  --error-bg: rgba(216, 124, 124, 0.16);
-  --error-border: rgba(216, 124, 124, 0.36);
-  --error-text: #f7b8b8;
-  --success-bg: rgba(105, 174, 149, 0.16);
-  --success-border: rgba(105, 174, 149, 0.36);
-  --success-text: #a4dec9;
-  --disclaimer-bg: #323639;
-  --disclaimer-text: #c5cacd;
+  --table-header-bg: #4b4546;
+  --table-ovulation-text: #f7c0d5;
+  --table-fertile-text: #ade4cf;
+  --row-hover: rgba(247, 241, 240, 0.035);
+  --row-active: rgba(235, 157, 189, 0.1);
+  --error-bg: rgba(239, 151, 134, 0.13);
+  --error-border: rgba(239, 151, 134, 0.36);
+  --error-text: #fbc6bb;
+  --success-bg: rgba(124, 196, 170, 0.13);
+  --success-border: rgba(124, 196, 170, 0.34);
+  --success-text: #ade4cf;
+  --disclaimer-bg: #3b3637;
+  --disclaimer-text: #d9cfce;
 
   --shadow-sheet: none;
   --shadow-sm: none;
-  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.40);
+  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.4);
 }
 
 *, *::before, *::after {
@@ -205,8 +212,8 @@ body {
   background-color: var(--bg);
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
   font-weight: 400;
   min-height: 100vh;
   overflow-x: clip;
@@ -216,7 +223,7 @@ body {
 }
 
 strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 button, input, select, textarea {
@@ -260,7 +267,7 @@ summary:focus-visible {
   }
 }
 
-/* Barra superior serena */
+/* Barra superior */
 .top-bar {
   min-height: 56px;
   padding: 12px 0;
@@ -278,8 +285,8 @@ summary:focus-visible {
   align-items: center;
   gap: 8px;
   color: var(--text-main);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 800;
   letter-spacing: -0.01em;
   flex-shrink: 0;
 }
@@ -306,9 +313,9 @@ summary:focus-visible {
   background-color: transparent;
   color: var(--text-secondary);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -323,30 +330,19 @@ summary:focus-visible {
 }
 
 .view-tab.active {
-  color: var(--text-main);
-}
-
-.view-tab.active::after {
-  content: '';
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background-color: var(--text-main);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .nav-count {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .view-tab.active .nav-count {
-  color: var(--text-secondary);
+  color: var(--accent-text);
 }
 
 .top-actions {
@@ -420,7 +416,7 @@ summary:focus-visible {
   gap: 8px;
   color: var(--text-secondary);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   padding-right: 4px;
   min-width: 0;
   max-width: 100%;
@@ -434,11 +430,11 @@ summary:focus-visible {
 }
 
 .nav-btn {
-  height: 36px;
-  padding: 0 12px;
-  border-radius: var(--radius-control);
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
@@ -481,17 +477,16 @@ summary:focus-visible {
   color: var(--btn-primary-text);
 }
 
-/* Encabezado editorial */
+/* Encabezado */
 .header {
   margin-bottom: 24px;
 }
 
 .header h1,
 .view-title {
-  font-family: var(--font-serif);
-  font-size: 36px;
+  font-size: 38px;
   line-height: 1.12;
-  font-weight: 500;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-main);
   text-wrap: balance;
@@ -505,9 +500,8 @@ summary:focus-visible {
 }
 
 .view-title .count-meta {
-  font-family: var(--font-mono);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
   color: var(--text-muted);
   margin-left: 4px;
@@ -521,7 +515,7 @@ summary:focus-visible {
   max-width: 58ch;
 }
 
-/* Hoja clínica unificada (entrada en riel + informe abierto) */
+/* Panel principal: datos y resultados */
 @keyframes sheetEnter {
   from {
     opacity: 0;
@@ -593,18 +587,18 @@ summary:focus-visible {
 }
 
 .pane-title {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text-main);
   margin-bottom: 20px;
 }
 
 .card-title {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text-main);
   margin-bottom: 16px;
@@ -621,7 +615,7 @@ summary:focus-visible {
 label {
   display: block;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-main);
   margin-bottom: 8px;
 }
@@ -639,7 +633,7 @@ label {
 }
 
 .helper-text {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   color: var(--text-muted);
   margin-top: 6px;
@@ -654,10 +648,10 @@ input[type="search"],
 textarea,
 select {
   width: 100%;
-  padding: 8px 12px;
-  min-height: 40px;
+  padding: 8px 14px;
+  min-height: 46px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background-color: var(--input-bg);
   color: var(--text-main);
   font-size: 14px;
@@ -683,7 +677,7 @@ input[type="text"]:focus,
 input[type="search"]:focus,
 textarea:focus,
 select:focus {
-  border-color: var(--border-strong);
+  border-color: var(--accent);
   background-color: var(--input-focus-bg);
 }
 
@@ -695,9 +689,8 @@ select:focus {
 }
 
 .slider-value {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-main);
   font-size: 13px;
   white-space: nowrap;
@@ -713,21 +706,21 @@ select:focus {
 }
 
 .range-input::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 4px;
+  height: 8px;
+  border-radius: 8px;
   background-color: var(--border-strong);
 }
 
 .range-input::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background-color: var(--text-main);
-  border: 2px solid var(--card-bg);
+  background-color: var(--accent);
+  border: 3px solid var(--card-bg);
   box-shadow: var(--shadow-sm);
-  margin-top: -6px;
+  margin-top: -8px;
   transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
 }
 
@@ -740,17 +733,17 @@ select:focus {
 }
 
 .range-input::-moz-range-track {
-  height: 4px;
-  border-radius: 4px;
+  height: 8px;
+  border-radius: 8px;
   background-color: var(--border-strong);
 }
 
 .range-input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background-color: var(--text-main);
-  border: 2px solid var(--card-bg);
+  background-color: var(--accent);
+  border: 3px solid var(--card-bg);
   box-shadow: var(--shadow-sm);
   transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
 }
@@ -762,23 +755,22 @@ select:focus {
 .slider-ticks {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 /* Botones */
 .btn {
   width: 100%;
-  min-height: 40px;
+  min-height: 48px;
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   border: 1px solid transparent;
   padding: 8px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: var(--radius-control);
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color 140ms var(--ease-out), opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
 }
@@ -798,14 +790,14 @@ select:focus {
 
 .btn-secondary {
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   background-color: var(--card-bg);
   color: var(--text-main);
   border: 1px solid var(--border);
   padding: 8px 16px;
   font-size: 14px;
-  font-weight: 500;
-  border-radius: var(--radius-control);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out);
 }
@@ -828,7 +820,7 @@ details.advanced-options {
 
 details.advanced-options summary {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
@@ -874,8 +866,8 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .save-person-title {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--text-main);
   margin-bottom: 8px;
 }
@@ -923,7 +915,10 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .highlight-card {
-  padding-bottom: 24px;
+  padding: 20px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-card);
+  background-color: var(--accent-soft);
 }
 
 .highlight-top {
@@ -937,7 +932,7 @@ details.advanced-options[open] summary .chevron-icon {
 
 .highlight-card .label {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
@@ -946,14 +941,13 @@ details.advanced-options[open] summary .chevron-icon {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--accent-text);
-  background-color: var(--accent-soft);
-  padding: 4px 10px;
-  border-radius: var(--radius-small);
+  background-color: var(--card-bg);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
 }
 
 .cycle-marker-dot {
@@ -965,27 +959,25 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .highlight-card .date {
-  font-family: var(--font-serif);
-  font-size: 36px;
-  line-height: 1.12;
-  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-main);
+  color: var(--accent-text);
   margin-bottom: 6px;
   text-wrap: balance;
 }
 
 .highlight-card .subtext {
-  font-size: 13px;
-  color: var(--text-muted);
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-/* Ficha clínica en cuadrícula con filetes (sin 4 cajas iguales) */
+/* Fichas teñidas con el color de su fase */
 .metrics-grid {
   display: grid;
   grid-template-columns: 1fr;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  gap: 12px;
   margin-bottom: 32px;
 }
 
@@ -997,50 +989,36 @@ details.advanced-options[open] summary .chevron-icon {
 
 .metric-item {
   min-width: 0;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
 }
 
-.metric-item:last-child {
-  border-bottom: none;
-}
-
-@media (min-width: 520px) {
-  .metric-item {
-    padding: 16px 20px 16px 0;
-  }
-
-  .metric-item:nth-child(2n) {
-    padding: 16px 0 16px 20px;
-    border-left: 1px solid var(--border);
-  }
-
-  .metric-item:nth-last-child(-n+2) {
-    border-bottom: none;
-  }
-}
+.metric-item:nth-child(1) { background-color: var(--phase-fertile-soft); }
+.metric-item:nth-child(2) { background-color: var(--accent-soft); }
+.metric-item:nth-child(3) { background-color: var(--phase-period-soft); }
+.metric-item:nth-child(4) { background-color: var(--phase-luteal-soft); }
 
 .metric-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.3;
-  color: var(--text-muted);
-  font-weight: 500;
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .metric-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .metric-item .value {
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
   color: var(--text-main);
@@ -1048,9 +1026,9 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .metric-item .note {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-top: 4px;
 }
 
@@ -1065,23 +1043,22 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .timeline-title {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--text-main);
 }
 
 .section-meta {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .proportional-bar {
   display: flex;
   gap: 2px;
-  height: 8px;
-  border-radius: 4px;
+  height: 12px;
+  border-radius: 12px;
   overflow: hidden;
   margin-bottom: 16px;
 }
@@ -1145,7 +1122,7 @@ details.advanced-options[open] summary .chevron-icon {
 
 .cycle-day.phase-menstruation {
   background-color: var(--phase-period-soft);
-  border-color: rgba(182, 76, 76, 0.22);
+  border-color: var(--phase-period-border);
   color: var(--phase-period-text);
 }
 
@@ -1156,13 +1133,13 @@ details.advanced-options[open] summary .chevron-icon {
 
 .cycle-day.phase-fertile {
   background-color: var(--phase-fertile-soft);
-  border-color: rgba(47, 111, 91, 0.24);
+  border-color: var(--phase-fertile-border);
   color: var(--table-fertile-text);
 }
 
 .cycle-day.phase-peak {
   background-color: var(--phase-peak-soft);
-  border-color: rgba(47, 111, 91, 0.42);
+  border-color: var(--phase-peak-border);
   color: var(--table-fertile-text);
 }
 
@@ -1187,9 +1164,8 @@ details.advanced-options[open] summary .chevron-icon {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
 }
 
@@ -1205,14 +1181,14 @@ details.advanced-options[open] summary .chevron-icon {
 .cycle-date-num {
   font-size: 14px;
   line-height: 1;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .cycle-month-abbr {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1258,13 +1234,12 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .inspector-phase {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .inspector-day {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
@@ -1273,7 +1248,7 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .inspector-note {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -1281,7 +1256,7 @@ details.advanced-options[open] summary .chevron-icon {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
   margin-bottom: 0;
 }
@@ -1302,7 +1277,7 @@ details.advanced-options[open] summary .chevron-icon {
 
 .next-preview-date {
   color: var(--text-main);
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1311,7 +1286,7 @@ details.advanced-options[open] summary .chevron-icon {
   border: none;
   color: var(--text-main);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1365,14 +1340,13 @@ details.advanced-options[open] summary .chevron-icon {
 
 .projection-row-title {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-main);
 }
 
 .projection-row-range {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -1382,14 +1356,13 @@ details.advanced-options[open] summary .chevron-icon {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--table-ovulation-text);
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .projection-row-ov span {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--text-muted);
   margin-top: 2px;
@@ -1424,8 +1397,8 @@ details.advanced-options[open] summary .chevron-icon {
 
 .cycles-table th {
   color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 12px;
+  font-weight: 600;
+  font-size: 13px;
   text-align: left;
   padding: 8px 12px 10px 0;
   border-bottom: 1px solid var(--border-strong);
@@ -1469,26 +1442,25 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .cycle-month-label {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-main);
 }
 
 .cycle-day-tag {
   display: inline-block;
   margin-left: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 .cycle-ovulation-text {
   color: var(--table-ovulation-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .cycle-fertile-text {
   color: var(--table-fertile-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Panel de personas registradas */
@@ -1510,10 +1482,9 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .count-meta {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-muted);
   margin-left: 4px;
 }
@@ -1551,21 +1522,20 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .record-person-name {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-main);
 }
 
 .record-editing-tag {
   display: inline-block;
   margin-left: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--accent-text);
 }
 
 .record-sub {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   margin-top: 4px;
 }
@@ -1583,8 +1553,8 @@ details.advanced-options[open] summary .chevron-icon {
   border-radius: var(--radius-small);
   padding: 4px 12px;
   min-height: 32px;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
@@ -1613,7 +1583,7 @@ details.advanced-options[open] summary .chevron-icon {
   padding: 12px;
   border-radius: var(--radius-control);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 16px;
   border: 1px solid transparent;
   line-height: 1.4;
@@ -1638,7 +1608,7 @@ details.advanced-options[open] summary .chevron-icon {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: rgba(18, 22, 20, 0.56);
+  background-color: rgba(59, 34, 48, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1661,8 +1631,8 @@ details.advanced-options[open] summary .chevron-icon {
 }
 
 .modal-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 800;
   color: var(--text-main);
 }
 
@@ -1703,7 +1673,7 @@ details.advanced-options[open] summary .chevron-icon {
   padding: 8px 12px;
   border-radius: var(--radius-small);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
@@ -1717,7 +1687,7 @@ details.advanced-options[open] summary .chevron-icon {
 .auth-footnote {
   margin-top: 16px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   line-height: 1.45;
 }
@@ -1745,7 +1715,7 @@ details.advanced-options[open] summary .chevron-icon {
 .footer {
   text-align: center;
   margin-top: 28px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -1818,11 +1788,6 @@ details.advanced-options[open] summary .chevron-icon {
     font-size: 13px;
   }
 
-  .view-tab.active::after {
-    left: 8px;
-    right: 8px;
-  }
-
   .projection-row {
     grid-template-columns: 1fr auto;
     gap: 8px 12px;
@@ -1890,7 +1855,7 @@ details.advanced-options[open] summary .chevron-icon {
   }
 
   .cycle-month-abbr {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .cycle-day-tag {
