@@ -404,13 +404,13 @@ function renderRecordsTable() {
         ${emailLine}
         ${notesLine}
       </td>
-      <td>
+      <td data-label="Última regla">
         ${lmpFormatted}
         <div class="record-sub">Ciclo ${Number(rec.cycle_length)} d · Regla ${Number(rec.period_duration)} d (${escapeHtml(rec.cycle_regularity)})</div>
       </td>
-      <td><span class="cycle-ovulation-text">${ovFormatted}</span></td>
-      <td><span class="cycle-fertile-text">${fStartFormatted} – ${fEndFormatted}</span></td>
-      <td>${nextPeriodFormatted}</td>
+      <td data-label="Ovulación"><span class="cycle-ovulation-text">${ovFormatted}</span></td>
+      <td data-label="Ventana fértil"><span class="cycle-fertile-text">${fStartFormatted} – ${fEndFormatted}</span></td>
+      <td data-label="Próxima regla">${nextPeriodFormatted}</td>
       <td class="align-end">
         <div class="record-actions" style="justify-content: flex-end;">
           <button type="button" class="mini-btn" onclick="loadRecordIntoForm(${Number(rec.id)})">Cargar</button>
@@ -570,7 +570,8 @@ function updateLutealDisplay(val) {
 }
 
 function formatDate(date, options = { day: 'numeric', month: 'short' }) {
-  return date.toLocaleDateString('es-ES', options);
+  // Espacios duros: una fecha corta nunca se parte en dos líneas
+  return date.toLocaleDateString('es-ES', options).replace(/ /g, '\u00a0');
 }
 
 function formatDateFull(date) {
@@ -703,7 +704,7 @@ function selectCycleDay(dayIdx) {
         <span class="legend-dot" style="background-color: ${info.meta.dotColor};" aria-hidden="true"></span>
         <span class="inspector-phase">${info.meta.label}</span>
         <span class="inspector-day">Día ${safeIdx + 1} de ${cycleDayData.length}${todayTag}</span>
-        <span class="inspector-date">· ${capDate}</span>
+        <span class="inspector-date">${capDate}</span>
       </div>
       <span class="inspector-note">${info.meta.note}</span>
     `;
@@ -758,6 +759,16 @@ function calcularOvulacion() {
 
   renderTimeline(lmp, cycleLength, periodDuration, ovulationDayInCycle);
   renderFutureCycles(lmp, cycleLength, periodDuration, lutealPhase);
+}
+
+// En una sola columna los resultados quedan bajo el formulario: llevar hasta ellos
+function scrollToResults() {
+  if (!window.matchMedia('(max-width: 899px)').matches) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('resultsContainer').scrollIntoView({
+    behavior: reduceMotion ? 'auto' : 'smooth',
+    block: 'start'
+  });
 }
 
 function renderTimeline(lmp, cycleLength, periodDuration, ovulationDay) {

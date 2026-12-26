@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Calculadora de Ovulación y Fertilidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,7 +122,7 @@
         <section class="input-pane">
           <h2 class="pane-title">Datos del ciclo</h2>
 
-          <form id="ovulationForm" onsubmit="event.preventDefault(); calcularOvulacion();">
+          <form id="ovulationForm" onsubmit="event.preventDefault(); calcularOvulacion(); scrollToResults();">
             <div class="form-group">
               <label for="lastPeriodDate">Primer día de la última regla</label>
               <input type="date" id="lastPeriodDate" required onchange="calcularOvulacion()">
