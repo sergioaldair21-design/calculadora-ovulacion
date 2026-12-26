@@ -106,11 +106,15 @@ function extractCssVarDefs(block) {
 }
 
 async function verifyFrontend() {
-  const html = await fs.readFile(path.join(rootDir, 'public/index.html'), 'utf8');
+  const readPublic = (rel) => fs.readFile(path.join(rootDir, 'public', rel), 'utf8');
+  const page = await readPublic('index.html');
+  const css = await readPublic('css/styles.css');
+  const jsCode = await readPublic('js/app.js');
+  // app.js también genera HTML, así que se revisa junto con la página
+  const html = page + jsCode;
 
-  const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/);
-  assert.ok(styleMatch, 'Missing <style> block');
-  const css = styleMatch[1];
+  assert.ok(page.includes('<link rel="stylesheet" href="css/styles.css">'), 'index.html no carga css/styles.css');
+  assert.ok(page.includes('<script src="js/app.js"></script>'), 'index.html no carga js/app.js');
 
   const rootVars = extractCssVarDefs(extractCssBlock(css, ':root'));
   const darkVars = extractCssVarDefs(extractCssBlock(css, '[data-theme="dark"]'));
@@ -120,15 +124,11 @@ async function verifyFrontend() {
     assert.ok(grayVars.has(v), `Theme variable ${v} in [data-theme="dark"] missing in [data-theme="gray"]`);
   }
 
-  for (const m of html.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*\)/g)) {
+  for (const m of (html + css).matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*\)/g)) {
     assert.ok(rootVars.has(m[1]), `Referenced CSS var(${m[1]}) not defined in :root`);
   }
 
-  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
-  assert.ok(scriptMatch, 'Missing <script> block');
-  const jsCode = scriptMatch[1];
-
-  new vm.Script(jsCode, { filename: 'public/index.html' });
+  new vm.Script(jsCode, { filename: 'public/js/app.js' });
 
   const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   for (const m of jsCode.matchAll(/getElementById\('([^']+)'\)/g)) {
@@ -260,6 +260,27 @@ async function verifyFrontend() {
   assert.ok(elements.get('resFertileWindow').textContent.length > 0);
   assert.ok(elements.get('timelineBar').children.length > 0);
   assert.equal(elements.get('futureCyclesBody').children.length, 3);
+
+  // El mapa, la barra y la fecha del test deben ser coherentes en todo el rango permitido
+  for (let cycle = 21; cycle <= 45; cycle++) {
+    for (let period = 2; period <= 10; period++) {
+      for (let luteal = 10; luteal <= 16; luteal++) {
+        const ctx = `ciclo ${cycle}, regla ${period}, lútea ${luteal}`;
+        const ovDay = cycle - luteal;
+        for (let day = 0; day < cycle; day++) {
+          const { key } = sandbox.getDayPhaseMeta(day, period, ovDay);
+          const isFertile = ['fertile', 'peak', 'ovulation'].includes(key);
+          assert.equal(isFertile, day >= ovDay - 5 && day <= ovDay + 1, `Día ${day + 1} (${ctx})`);
+        }
+        const total = sandbox
+          .buildPhaseSegments(cycle, period, ovDay)
+          .reduce((sum, seg) => sum + seg.days, 0);
+        assert.equal(total, cycle, `La barra no suma el ciclo (${ctx})`);
+        const testDay = sandbox.getTestDayInCycle(cycle, luteal);
+        assert.ok(testDay >= cycle && testDay >= ovDay + 14, `Test demasiado pronto (${ctx})`);
+      }
+    }
+  }
 
   sandbox.openAuthModal('login');
   assert.equal(elements.get('authModal').style.display, 'flex');
